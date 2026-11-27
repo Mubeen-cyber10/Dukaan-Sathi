@@ -29,7 +29,13 @@ function requireAuth(req, res, next) {
   if (!Number.isSafeInteger(userId) || userId < 1 || typeof claims.exp !== 'number') return unauthorized();
   const user = findUser(req.app.locals.db, userId);
   if (!user || user.status !== 'Active' || claims.role !== user.role || claims.shopId !== user.shopId) return unauthorized();
+  if (typeof claims.jti !== 'string') return unauthorized();
+  const session = req.app.locals.db.prepare(
+    'SELECT id FROM auth_sessions WHERE id = ? AND user_id = ? AND revoked = 0 AND expires_at > ?'
+  ).get(claims.jti, userId, Math.floor(Date.now() / 1000));
+  if (!session) return unauthorized();
   req.user = publicUser(user);
+  req.sessionId = session.id;
   next();
 }
 

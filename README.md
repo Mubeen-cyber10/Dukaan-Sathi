@@ -12,7 +12,7 @@ npm run setup
 npm start
 ```
 
-Open [Dukaan Saathi](http://localhost:3000). `npm run setup` creates a local `.env` if needed and recreates the demo database. Stop the server before resetting the database and use `npm run db:backup` to save existing data. Run `npm test` for the API regression suite.
+Open [Dukaan Saathi](http://localhost:3000). `npm run setup` creates a local `.env` if needed and recreates the demo database. Stop the server before resetting the database and use `npm run db:backup` to save existing data. Run `npm test` for API, DOM integration, and WSES/dependency tests. Existing databases are migrated on startup. Use a fresh setup only when you intend to reset demo data.
 
 ## Demo credentials
 
@@ -29,7 +29,7 @@ Sign in at [the local login page](http://localhost:3000/login.html).
 - **Shop registration and approval** connects the registration form, admin queue, and public directory through SQLite. The directory lists active shops.
 - **Digital Khata** uses shop-scoped customers and an append-only ledger for credit sales and payments. Balance calculations run on the server.
 
-See [Activity 5](docs/ACTIVITY5.md) for frontend validation, file checks, and password feedback. See [Activity 6](docs/ACTIVITY6.md) for the API, tests, and implementation limits. [Activity 2](docs/ACTIVITY2.md) and [Activity 3](docs/ACTIVITY3.md) document the earlier prototype.
+See [the final review](docs/FINAL_PROJECT.md), [scope decisions](docs/PROJECT_SCOPE.md), and [updated activity submissions](docs/activities). See [Activity 5](docs/ACTIVITY5.md) for frontend validation, file checks, and password feedback. See [Activity 6](docs/ACTIVITY6.md) for the API, tests, and implementation limits. [Activity 2](docs/ACTIVITY2.md) and [Activity 3](docs/ACTIVITY3.md) document the earlier prototype.
 
 ---
 
@@ -74,7 +74,7 @@ See [Activity 5](docs/ACTIVITY5.md) for frontend validation, file checks, and pa
 
 Express validates requests, verifies signed 30-minute JWTs, checks the user's current role and status, and scopes khata requests to the authenticated owner's shop. Database access uses bound SQL parameters, and SQLite triggers enforce append-only ledger and audit records. The application masks phone numbers, applies rate limits and account lockout, and uses Helmet CSP and a static file whitelist.
 
-The registration, approval, public directory, and khata workflows use the backend. Orders, inventory, reports, plans, disputes, and the browser audit demo retain prototype data. The Vercel static deployment does not run the Express backend.
+The registration, approval, public directory, and khata workflows use the backend. Inventory, orders, reports, plan settings, support cases, and audit verification also use the real database. The Vercel static deployment does not run the Express backend.
 
 ---
 

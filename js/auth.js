@@ -69,13 +69,28 @@ const DS_AUTH = {
 
   endSession(notice) {
     authenticatedUser = null;
+    window.dispatchEvent(new Event('ds:session-ended'));
     sessionStorage.clear();
+    for (const key of Object.keys(localStorage)) {
+      if (key !== 'ds-theme' && (key.startsWith('ds_') || key.startsWith('ds-'))) localStorage.removeItem(key);
+    }
+    document.querySelectorAll('input, textarea').forEach(field => {
+      field.value = '';
+      if (field.type === 'password' || field.autocomplete === 'new-password') field.type = 'password';
+    });
+    document.querySelectorAll('.drawer').forEach(panel => panel.classList.remove('drawer--open'));
+    document.querySelectorAll('.modal-backdrop').forEach(panel => panel.classList.remove('modal-backdrop--open'));
     document.documentElement.style.visibility = 'hidden';
     location.replace('login.html?notice=' + encodeURIComponent(notice));
   },
 
-  logout() {
-    this.endSession('logout');
+  async logout(notice = 'logout') {
+    try {
+      if (sessionStorage.getItem(TOKEN_KEY)) await apiFetch('/api/auth/logout', { method: 'POST' });
+    } catch {
+      // The local session is cleared even when the network is unavailable.
+    }
+    this.endSession(notice);
   }
 };
 

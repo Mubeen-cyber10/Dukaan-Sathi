@@ -6,6 +6,10 @@ const { HttpError, notFound } = require('./http');
 const { authRoutes } = require('./routes/auth');
 const { shopRoutes, adminShopRoutes } = require('./routes/shops');
 const { khataRoutes } = require('./routes/khata');
+const { migrate } = require('../db/migrate');
+const { adminRoutes } = require('./routes/admin');
+const { commerceRoutes } = require('./routes/commerce');
+const { seedAdmin } = require('../db/admin-seed');
 
 const root = path.join(__dirname, '..');
 const csp = {
@@ -28,6 +32,9 @@ function createApp({ jwtSecret = process.env.JWT_SECRET, db } = {}) {
   app.disable('x-powered-by');
   app.locals.jwtSecret = jwtSecret;
   app.locals.db = db || openDb();
+  migrate(app.locals.db);
+  // Add missing catalog defaults without replacing any existing shop records.
+  seedAdmin(app.locals.db);
   app.use(helmet({ contentSecurityPolicy: { useDefaults: false, directives: csp }, xFrameOptions: { action: 'deny' } }));
   app.use((req, res, next) => {
     res.set('Permissions-Policy', 'camera=(), microphone=(), geolocation=()');
@@ -42,6 +49,8 @@ function createApp({ jwtSecret = process.env.JWT_SECRET, db } = {}) {
   app.use('/api/shops', shopRoutes());
   app.use('/api/admin/shops', adminShopRoutes());
   app.use('/api/khata', khataRoutes());
+  app.use('/api', adminRoutes());
+  app.use('/api', commerceRoutes());
   app.use('/api', (req, res, next) => next(notFound()));
 
   for (const folder of ['css', 'js', 'assets']) {

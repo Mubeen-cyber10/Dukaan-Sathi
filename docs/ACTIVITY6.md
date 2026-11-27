@@ -102,5 +102,7 @@ curl -si -X PATCH "http://localhost:3000/api/admin/shops/$SHOP_ID/status" \
 - JWT verification pins HS256 and the `dukaan-saathi` issuer, enforces a 30-minute expiry, and reloads the account status. Express enforces roles and scopes khata queries to the authenticated owner's shop.
 - SQL parameters are bound. Server-side validation limits requests to 10 KB, rejects unknown fields, and reports generic errors. Helmet supplies CSP and the static whitelist serves only root HTML and files under `css/`, `js/`, and `assets/`.
 - SQLite triggers protect khata and audit rows from updates and deletes. Audit hashes link SHA-256 over the previous hash, timestamp, actor, action, target, and detail. Phone numbers remain masked until an authorized reveal.
-- JWTs in `sessionStorage` are exposed if an XSS flaw runs on this origin. Tokens have no refresh or per-token revocation. Logout clears the browser session, and account status changes block access server-side. This release uses password-based sign-in.
-- SQLite uses a single database file. Orders, inventory, reports, plans, disputes, and the browser audit demo retain demo data. The Vercel static deployment does not run the Express backend.
+- JWTs in `sessionStorage` are exposed if an XSS flaw runs on this origin. Tokens have no refresh flow. Database sessions support per-session revocation on logout and suspension. This release uses password-based sign-in.
+- SQLite uses a single database file. Inventory, orders, reports, plan settings, support cases and actual audit verification now use the database. The Vercel static deployment does not run the Express backend.
+
+The complete final API table is in [API_ENDPOINTS.md](API_ENDPOINTS.md). Final changes and current evidence are in [FINAL_PROJECT.md](FINAL_PROJECT.md) and [PROJECT_SCOPE.md](PROJECT_SCOPE.md). The current npm test output is evidence/tests-output.txt.

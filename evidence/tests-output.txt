@@ -1,23 +1,23 @@
 
 > dukaan-saathi@1.0.0 test
-> node --test tests/api.test.js
+> node --test tests/api.test.js tests/assessment.test.js tests/final.test.js
 
-✔ 01 Owner and admin login issue 30-minute HS256 JWTs (630.7974ms)
-✔ 02 Wrong password returns generic invalid credentials (304.0507ms)
-✔ 03 SQL injection regression fixtures cannot sign in or expose shop data (284.286ms)
-✔ 04 A valid token can load the current user (2.6456ms)
-✔ 05 Protected API requires a token (2.1531ms)
-✔ 06 A garbage token receives the generic authentication error (2.5372ms)
-✔ 07 Editing a token payload invalidates its signature (3.6118ms)
-✔ 08 An unsigned alg=none token is rejected (2.2848ms)
-✔ 09 An expired HS256 token is rejected (3.2148ms)
-✔ 10 An owner cannot change an admin shop status (20.9253ms)
-✔ 11 Khata routes deny the admin role (24.6901ms)
-✔ 12 Khata enforces tenant isolation on listings, ledgers, reveals and writes (319.4678ms)
-✔ 13 Validation rejects empty names, long notes, invalid amounts and unknown fields (12.4037ms)
-✔ 14 Credit and payment persist with correct running balances (24.1225ms)
-✔ 15 SQLite rejects updates and deletes on the append-only tables (1.6007ms)
-✔ 16 Registration stays private and blocks login until admin approval (1336.2925ms)
+✔ 01 Owner and admin login issue 30-minute HS256 JWTs (698.0727ms)
+✔ 02 Wrong password returns generic invalid credentials (297.5732ms)
+✔ 03 SQL injection regression fixtures cannot sign in or expose shop data (266.9547ms)
+✔ 04 A valid token can load the current user (3.3841ms)
+✔ 05 Protected API requires a token (2.995ms)
+✔ 06 A garbage token receives the generic authentication error (2.1267ms)
+✔ 07 Editing a token payload invalidates its signature (2.2954ms)
+✔ 08 An unsigned alg=none token is rejected (2.4195ms)
+✔ 09 An expired HS256 token is rejected (2.7578ms)
+✔ 10 An owner cannot change an admin shop status (9.1195ms)
+✔ 11 Khata routes deny the admin role (41.1433ms)
+✔ 12 Khata enforces tenant isolation on listings, ledgers, reveals and writes (262.2057ms)
+✔ 13 Validation rejects empty names, long notes, invalid amounts and unknown fields (9.2766ms)
+✔ 14 Credit and payment persist with correct running balances (16.7605ms)
+✔ 15 SQLite rejects updates and deletes on the append-only tables (1.4403ms)
+✔ 16 Registration stays private and blocks login until admin approval (986.9446ms)
 Request failed: Error: database is not open
     at C:\Users\alfat\Downloads\Dukaan-Sathi-main\server\routes\shops.js:60:37
     at Layer.handleRequest (C:\Users\alfat\Downloads\Dukaan-Sathi-main\node_modules\router\lib\layer.js:152:17)
@@ -31,14 +31,32 @@ Request failed: Error: database is not open
     at router.handle (C:\Users\alfat\Downloads\Dukaan-Sathi-main\node_modules\router\index.js:186:3) {
   code: 'ERR_INVALID_STATE'
 }
-✔ 17 A forced database failure returns a generic 500 response (10.9161ms)
-✔ 18 Static whitelist returns 404 for configuration and backend files (28.6558ms)
-✔ 19 Five failed passwords lock the account for five minutes (1859.155ms)
-ℹ tests 19
+✔ 17 A forced database failure returns a generic 500 response (12.3971ms)
+✔ 18 Static whitelist returns 404 for configuration and backend files (22.2852ms)
+✔ 19 Five failed passwords lock the account for five minutes (1459.4591ms)
+✔ WSES reproduces the instructor examples 40, 24 and 8 (3.3937ms)
+✔ WSES applies each factor weight independently (0.3221ms)
+✔ WSES rejects unsupported, missing, coerced and unknown factor values (0.6996ms)
+✔ WSES ranks descending and gives equal totals the same competition rank (9.4879ms)
+✔ Initial project WSES scores are bounded and do not invent past incidents (0.4778ms)
+✔ Both individual dependency models have matching matrix and graph edges (0.3904ms)
+✔ Registration database and audit failures distinguish direct and indirect effects (0.2842ms)
+✔ Khata account verification failure reaches both guarded interfaces (0.0919ms)
+✔ Dependency validation rejects invalid references and diagonal dependencies (0.3771ms)
+✔ Cascading failure traversal terminates for cycles and excludes the failed node (0.1782ms)
+✔ Final logout revokes a copied JWT at the server (1166.2002ms)
+✔ Final catalog CRUD persists and enforces shop and admin boundaries (22.8721ms)
+✔ Final COD checkout reserves stock once, cancels once, and tracks without PII (22.3933ms)
+✔ Final plans and disputes are persistent and cannot alter a ledger (24.9776ms)
+✔ Final registration DOM integrates strength, validation, files, and actual API persistence (400.8603ms)
+✔ Final directory renders stored HTML attack strings as text (63.515ms)
+✔ Final protected Khata form stores entries and reloads them from the API (204.2052ms)
+✔ Final protected pages initialize against real endpoints without script errors (2498.6333ms)
+ℹ tests 37
 ℹ suites 0
-ℹ pass 19
+ℹ pass 37
 ℹ fail 0
 ℹ cancelled 0
 ℹ skipped 0
 ℹ todo 0
-ℹ duration_ms 7833.4123
+ℹ duration_ms 9308.7006

@@ -1,3 +1,7 @@
+# Browser screenshots captured
+
+The ten PNG files in this folder were captured from the real local application on 27 November 2026. The original capture checklist follows for reproducibility.
+
 # Screenshots to capture
 
 Use the local Express server after `npm install`, `npm run setup`, and `npm start`. Open `http://localhost:3000` in your browser. Save screenshots here with the filenames below. The demo accounts are local seeded accounts. Use unique test shop and customer details for each run.

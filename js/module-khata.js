@@ -235,7 +235,7 @@
       customerId: Number(byId('entry-customer-select').value),
       type: selectedType,
       amount: byId('entry-amount').valueAsNumber,
-      note: byId('entry-note').value.trim()
+      note: DS_VALIDATORS.trimInput(byId('entry-note').value)
     };
     if (modalStep === 1) {
       const validAmount = Number.isInteger(body.amount) && DS_VALIDATORS.validateAmount(body.amount);
@@ -327,6 +327,17 @@
     byId('drawer-backdrop').addEventListener('click', closeDrawer);
     revealButton.addEventListener('click', revealPhone);
     window.addEventListener('pagehide', closeDrawer);
+    window.addEventListener('ds:session-ended', () => {
+      clearTimeout(maskTimer);
+      customers = [];
+      activeDrawer = null;
+      byId('khata-tbody').replaceChildren();
+      byId('mobile-cards').replaceChildren();
+      byId('drawer-timeline').replaceChildren();
+      byId('drawer-phone').textContent = '';
+      byId('drawer-name').textContent = '';
+      byId('drawer-balance').textContent = '';
+    });
 
     byId('btn-open-new-entry').addEventListener('click', openNewEntryModal);
     byId('btn-close-entry-modal').addEventListener('click', closeEntryModal);

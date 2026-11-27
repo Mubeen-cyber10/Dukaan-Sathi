@@ -3,21 +3,25 @@ const fs = require('node:fs');
 const path = require('node:path');
 const { openDb } = require('../server/db');
 
-async function backup() {
+async function backup(filename) {
   const folder = path.join(__dirname, 'backups');
   fs.mkdirSync(folder, { recursive: true });
   const timestamp = new Date().toISOString().replace(/[:.]/g, '-');
-  const filename = path.join(folder, 'dukaan-' + timestamp + '.db');
-  const db = openDb();
+  const destination = path.join(folder, 'dukaan-' + timestamp + '.db');
+  const db = openDb(filename);
   try {
-    await db.backup(filename);
-    console.log('Backup written to ' + filename);
+    await db.backup(destination);
+    console.log('Backup written to ' + destination);
+    return destination;
   } finally {
     db.close();
   }
 }
 
-backup().catch(error => {
-  console.error(error.message);
-  process.exitCode = 1;
-});
+if (require.main === module) {
+  backup().catch(error => {
+    console.error(error.message);
+    process.exitCode = 1;
+  });
+}
+module.exports = { backup };

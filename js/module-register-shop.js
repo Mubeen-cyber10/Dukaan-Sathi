@@ -18,6 +18,18 @@ document.addEventListener('DOMContentLoaded', () => {
   const submit = element('btn-submit-registration');
   const badge = element('rate-limit-badge');
   const applications = new Map();
+  function clearPrivateFields() {
+    for (const field of [password, confirmPassword, cnic, mobile, fileInput]) field.value = '';
+    password.type = 'password';
+    confirmPassword.type = 'password';
+    updatePassword();
+  }
+  window.addEventListener('pagehide', clearPrivateFields);
+  window.addEventListener('ds:session-ended', () => {
+    clearPrivateFields();
+    applications.clear();
+    element('pending-list-container').replaceChildren();
+  });
 
   function showError(id, message = '') {
     const target = element(id);
@@ -27,7 +39,8 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   function textRule(input, errorId, min, max, label) {
-    const value = input.value.trim().replace(/\s+/g, ' ');
+    const value = DS_VALIDATORS.trimInput(input.value);
+    input.value = value;
     const valid = value.length >= min && value.length <= max && !/[<>\u0000-\u001f\u007f]/.test(value);
     return showError(errorId, valid ? '' : label + ' must be ' + min + '–' + max + ' characters without angle brackets.');
   }
@@ -43,6 +56,7 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   function validateEmail() {
+    email.value = email.value.trim().toLowerCase();
     return showError('reg-email-error', email.validity.valid ? '' : 'Enter a valid email address.');
   }
 
@@ -145,7 +159,7 @@ document.addEventListener('DOMContentLoaded', () => {
       setFileNotice(message, 'var(--danger)');
       return;
     }
-    setFileNotice('Checked locally: ' + file.name + ' (' + Math.round(file.size / 1024) + ' KB). The server must re-check content.', 'var(--success)');
+    setFileNotice('Checked locally: ' + file.name + ' (' + Math.round(file.size / 1024) + ' KB). Files are only screened in the browser; the server must re-check content.', 'var(--success)');
   });
 
   function showApplication(id, status) {
@@ -191,7 +205,9 @@ document.addEventListener('DOMContentLoaded', () => {
     showError('form-general-error');
     const valid = [
       checkName(), checkOwner(), checkAddress(), validatePhone(), validateCnic(),
-      validateEmail(), validatePassword(), validateConfirmation(), checkDescription()
+      validateEmail(), validatePassword(), validateConfirmation(), checkDescription(),
+      showError('category-error', category.value ? '' : 'Choose a shop category.'),
+      showError('city-error', city.value ? '' : 'Choose a city.')
     ].every(Boolean);
     if (!valid) return;
     if (!terms.checked) {

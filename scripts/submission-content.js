@@ -70,4 +70,21 @@ const index = `# Activity 6 Submission Index\n\nProject — Dukaan Saathi\n\nGro
 
 const demoScript = `# Activity 6 Demonstration\n\n1. Run \`npm install\`, \`npm run setup\`, and \`npm start\`. Open http://localhost:3000/login.html, sign in as the demo owner, and show the JWT returned by POST /api/auth/login with the token shortened before sharing evidence.\n2. Send the JWT to GET /api/auth/me and show the owner identity returned by the server.\n3. Call GET /api/auth/me without a token, with garbage, with a tampered payload, with alg=none, and with an expired token. Each returns 401.\n4. Call PATCH /api/admin/shops/:id/status with the owner token and show 403. Call GET /api/khata/customers with the admin token and show 403.\n5. Add a customer and Khata entry through app-khata.html. Reload and show the saved entry and computed balance. The SQLite backup and dump show the database design.\n6. Muhammad Mubeen demonstrates registration, Pending status, admin approval, and visibility in Browse Shops. Ahmad Abdullah demonstrates the ledger, payment, phone reveal, and tenant isolation. Follow MY_MODULE/README.md for each member’s detailed steps.\n\nUse evidence/api-evidence.md and evidence/tests-output.txt for reproducible request and response records.\n`;
 
-module.exports = { memberModule, index, demoScript };
+const finalIndex = index.replace('# Activity 6 Submission Index', '# Final Project Submission Index') +
+  '\n## Updated activities and final evidence\n\n' +
+  'All supplied activities are mapped by title in docs/FINAL_PROJECT.md. Updated submissions are in docs/activities/. ' +
+  'The separate member dependency analyses are ACTIVITY4_MUBEEN.md and ACTIVITY4_AHMAD.md. ' +
+  'The teacher-weighted WSES dashboard is admin-assessment.html, documented in WSES.md.\n\n' +
+  'The final source also implements real inventory, COD storefront/orders, reports, plan settings, support cases and database audit verification. ' +
+  'Scope decisions and future features are documented in docs/PROJECT_SCOPE.md.\n\n' +
+  'Key browser workflows were verified after correcting the localhost permission. Ten browser screenshots are included in evidence/screenshots/. Complete responsive visual regression remains a further manual check. ' +
+  'DOM integration evidence is automated code-level verification and does not replace screenshots. ' +
+  'Both members must personally demonstrate and explain their assigned modules. The final repair work was AI-assisted.\n';
+const finalDemo = demoScript.replace('# Activity 6 Demonstration', '# Final Project Demonstration') +
+  '\n7. Open storefront.html?shop=1, place a COD order, and copy its receipt. Track it, then sign in as the owner and advance the order through permitted states. ' +
+  'Try an invalid state change and confirm it is rejected. Demonstrate cancellation stock recovery with a second order.\n' +
+  '8. Add/edit a product in inventory, show low-stock/expiry feedback, then open the report.\n' +
+  '9. As admin, verify the stored audit chain, demonstrate tamper detection on the disposable display copy, update a plan setting and resolve an owner support case.\n' +
+  '10. Open admin-assessment.html, select each member module, compare matrix/graph/failure effects and change a WSES factor to show the new calculation and ranking.\n' +
+  '11. Log out and replay the earlier JWT against /api/auth/me. Confirm 401. Review evidence/tests-output.txt and docs/FINAL_PROJECT.md.\n';
+module.exports = { memberModule, index: finalIndex, demoScript: finalDemo };

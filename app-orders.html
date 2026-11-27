@@ -28,7 +28,7 @@
 
         <div style="padding: 10px 14px; background: var(--surface-2); border-radius: var(--radius-sm);" class="mb-16">
           <div class="text-xs text-muted">ACTIVE SHOP</div>
-          <div class="font-bold text-sm">Bismillah General Store</div>
+          <div class="font-bold text-sm" id="commerce-shop-name">Loading shop…</div>
           <div class="badge badge--role mt-4">Shop Owner</div>
         </div>
 
@@ -53,10 +53,10 @@
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
             <span>Reports</span>
           </a>
-        </nav>
+        <a class="sidebar-link" href="app-disputes.html">Support cases</a></nav>
       </div>
 
-      <div class="text-xs text-muted text-center">Multan Tenant Isolated &bull; v2.4</div>
+      <div class="text-xs text-muted text-center"><span id="commerce-shop-location">Owner workspace</span></div>
     </aside>
 
     <!-- MAIN APP CONTENT -->
@@ -73,8 +73,8 @@
           </button>
           <div class="user-menu-wrapper">
             <button class="user-menu-trigger flex items-center gap-8 btn btn--ghost" style="padding: 4px 8px;">
-              <div class="avatar" style="width:34px; height:34px; font-size:0.8rem;">HA</div>
-              <span class="text-sm font-semibold" id="orders-topbar-user">Hamza Ali</span>
+              <div class="avatar" style="width:34px; height:34px; font-size:0.8rem;" data-commerce-avatar>DS</div>
+              <span class="text-sm font-semibold" data-commerce-user>Hamza Ali</span>
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
             </button>
             <div class="user-menu-dropdown">
@@ -85,66 +85,19 @@
       </header>
 
       <div class="app-content">
-        <!-- STATUS FILTER TABS -->
-        <div class="card mb-24" style="padding: 14px 20px;">
-          <div class="chip-group" id="order-tabs">
-            <button class="chip chip--active" data-status="All">All Orders</button>
-            <button class="chip" data-status="Placed">Placed</button>
-            <button class="chip" data-status="Confirmed">Confirmed</button>
-            <button class="chip" data-status="Packed">Packed</button>
-            <button class="chip" data-status="Out for delivery">Out for Delivery</button>
-            <button class="chip" data-status="Delivered">Delivered</button>
-            <button class="chip" data-status="Cancelled">Cancelled</button>
-          </div>
-        </div>
 
-        <!-- ORDERS CARDS GRID -->
-        <div class="grid-2" id="orders-grid">
-          <!-- Dynamically populated safely -->
+        <div class="flex justify-between items-center flex-wrap gap-12 mb-24">
+          <h1 class="text-2xl font-bold">Customer orders</h1>
+          <a id="owner-storefront" class="btn btn--outline" href="browse-shops.html">View storefront</a>
         </div>
+        <p id="commerce-load-error" class="text-danger mb-16" role="alert"></p>
+        <div class="card mb-24"><label class="form-label" for="order-status-filter">Order status</label><select class="input" id="order-status-filter"><option value="">All orders</option><option>Placed</option><option>Confirmed</option><option>Packed</option><option>Out for delivery</option><option>Delivered</option><option>Cancelled</option></select></div>
+        <p class="text-sm text-muted mb-16">Orders move through confirmation, packing, dispatch and delivery. Orders may be cancelled before dispatch. Payment is collected on delivery.</p>
+        <div id="orders-grid" class="grid-2"></div>
       </div>
     </main>
   </div>
 
-  <!-- ORDER DETAIL MODAL WITH ADVANCE STATUS BUTTON -->
-  <div class="modal-backdrop" id="modal-order-backdrop">
-    <div class="modal">
-      <div class="modal-header">
-        <div>
-          <h3 class="font-bold text-lg" id="modal-order-id">Order #ORD-1042</h3>
-          <span class="text-xs text-muted" id="modal-order-time">Today 10:42 AM</span>
-        </div>
-        <button class="btn btn--icon" id="btn-close-order-modal">&times;</button>
-      </div>
-
-      <div class="modal-body">
-        <div class="flex justify-between items-center mb-16">
-          <div>
-            <div class="text-xs text-muted">Customer Name</div>
-            <div class="font-bold text-base" id="modal-order-customer">Ahmed Raza</div>
-          </div>
-          <span class="badge badge--role" id="modal-order-status-badge">Placed</span>
-        </div>
-
-        <div class="card mb-16" style="background: var(--surface-2);">
-          <div class="text-xs text-muted font-semibold uppercase mb-4">Items Summary</div>
-          <div class="text-sm font-medium" id="modal-order-items">Habib Cooking Oil 5L (x1)</div>
-        </div>
-
-        <div class="flex justify-between items-center">
-          <span class="text-sm text-muted">Total Order Amount</span>
-          <span class="text-2xl font-extrabold tabular-nums" id="modal-order-total">Rs. 3,450</span>
-        </div>
-      </div>
-
-      <div class="modal-footer">
-        <button class="btn btn--outline" id="btn-modal-order-close">Close</button>
-        <button class="btn btn--primary" id="btn-advance-status">Advance Status &rarr;</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- MOBILE BOTTOM TAB BAR -->
   <nav class="mobile-tab-bar">
     <a href="app-dashboard.html" class="tab-item">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
@@ -166,177 +119,9 @@
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
       <span>Reports</span>
     </a>
-  </nav>
-
+  <a class="sidebar-link" href="app-disputes.html">Support cases</a></nav>
   <script src="js/data.js"></script>
-  <script src="js/audit.js"></script>
   <script src="js/ui.js"></script>
-  <script>
-    let orders = DS_DATA.getOrders();
-    let currentStatusTab = 'All';
-    let activeOrder = null;
-
-    const NEXT_STATUS_MAP = {
-      'Placed': 'Confirmed',
-      'Confirmed': 'Packed',
-      'Packed': 'Out for delivery',
-      'Out for delivery': 'Delivered',
-      'Delivered': null,
-      'Cancelled': null
-    };
-
-    document.addEventListener('DOMContentLoaded', async () => {
-      if (!await DS_AUTH.ready) return;
-      const user = DS_AUTH.getUser();
-      if (user && document.getElementById('orders-topbar-user')) {
-        document.getElementById('orders-topbar-user').textContent = user.name;
-      }
-
-      renderOrders();
-
-      document.querySelectorAll('#order-tabs .chip').forEach(tab => {
-        tab.addEventListener('click', () => {
-          document.querySelectorAll('#order-tabs .chip').forEach(c => c.classList.remove('chip--active'));
-          tab.classList.add('chip--active');
-          currentStatusTab = tab.getAttribute('data-status');
-          renderOrders();
-        });
-      });
-
-      document.getElementById('btn-close-order-modal').addEventListener('click', closeOrderModal);
-      document.getElementById('btn-modal-order-close').addEventListener('click', closeOrderModal);
-      document.getElementById('modal-order-backdrop').addEventListener('click', (e) => {
-        if (e.target.id === 'modal-order-backdrop') closeOrderModal();
-      });
-
-      document.getElementById('btn-advance-status').addEventListener('click', advanceOrderStatus);
-    });
-
-    function renderOrders() {
-      const filtered = orders.filter(o => currentStatusTab === 'All' || o.status === currentStatusTab);
-      const grid = document.getElementById('orders-grid');
-      grid.innerHTML = '';
-
-      if (!filtered.length) {
-        const emptyDiv = document.createElement('div');
-        emptyDiv.className = 'card text-center';
-        emptyDiv.style.cssText = 'grid-column: 1 / -1; padding: 48px;';
-        
-        const title = document.createElement('div');
-        title.className = 'font-bold text-lg mb-8';
-        title.textContent = `No Orders in "${currentStatusTab}"`;
-
-        const sub = document.createElement('div');
-        sub.className = 'text-sm text-muted';
-        sub.textContent = 'Select another status tab above to inspect shop orders.';
-
-        emptyDiv.appendChild(title);
-        emptyDiv.appendChild(sub);
-        grid.appendChild(emptyDiv);
-        return;
-      }
-
-      filtered.forEach(o => {
-        const card = document.createElement('div');
-        card.className = 'card card--interactive flex flex-col justify-between';
-        card.addEventListener('click', () => openOrderModal(o.id));
-
-        const top = document.createElement('div');
-        const header = document.createElement('div');
-        header.className = 'flex justify-between items-center mb-12';
-
-        const idSpan = document.createElement('span');
-        idSpan.className = 'font-bold text-base';
-        idSpan.textContent = o.id;
-
-        const badge = document.createElement('span');
-        badge.className = `badge ${getBadgeClass(o.status)}`;
-        badge.textContent = o.status;
-
-        header.appendChild(idSpan);
-        header.appendChild(badge);
-
-        const cust = document.createElement('div');
-        cust.className = 'font-semibold text-sm mb-4';
-        cust.textContent = o.customer;
-
-        const items = document.createElement('div');
-        items.className = 'text-xs text-muted mb-16';
-        items.textContent = o.items;
-
-        top.appendChild(header);
-        top.appendChild(cust);
-        top.appendChild(items);
-
-        const bot = document.createElement('div');
-        bot.className = 'flex justify-between items-center text-sm';
-
-        const time = document.createElement('span');
-        time.className = 'text-muted';
-        time.textContent = o.time;
-
-        const total = document.createElement('span');
-        total.className = 'font-extrabold tabular-nums text-lg';
-        total.textContent = formatMoney(o.total);
-
-        bot.appendChild(time);
-        bot.appendChild(total);
-
-        card.appendChild(top);
-        card.appendChild(bot);
-        grid.appendChild(card);
-      });
-    }
-
-    function getBadgeClass(status) {
-      if (status === 'Delivered') return 'badge--settled';
-      if (status === 'Cancelled') return 'badge--due';
-      if (status === 'Out for delivery') return 'badge--role';
-      return 'badge--warning';
-    }
-
-    function openOrderModal(id) {
-      activeOrder = orders.find(o => o.id === id);
-      if (!activeOrder) return;
-
-      document.getElementById('modal-order-id').textContent = activeOrder.id;
-      document.getElementById('modal-order-time').textContent = activeOrder.time;
-      document.getElementById('modal-order-customer').textContent = activeOrder.customer;
-      document.getElementById('modal-order-items').textContent = activeOrder.items;
-      document.getElementById('modal-order-total').textContent = formatMoney(activeOrder.total);
-
-      const badge = document.getElementById('modal-order-status-badge');
-      badge.textContent = activeOrder.status;
-      badge.className = `badge ${getBadgeClass(activeOrder.status)}`;
-
-      const nextStatus = NEXT_STATUS_MAP[activeOrder.status];
-      const btnAdvance = document.getElementById('btn-advance-status');
-      if (nextStatus) {
-        btnAdvance.style.display = 'inline-flex';
-        btnAdvance.textContent = `Advance to ${nextStatus} \u2192`;
-      } else {
-        btnAdvance.style.display = 'none';
-      }
-
-      document.getElementById('modal-order-backdrop').classList.add('modal-backdrop--open');
-    }
-
-    function closeOrderModal() {
-      document.getElementById('modal-order-backdrop').classList.remove('modal-backdrop--open');
-    }
-
-    function advanceOrderStatus() {
-      if (!activeOrder) return;
-      const next = NEXT_STATUS_MAP[activeOrder.status];
-      if (next) {
-        activeOrder.status = next;
-        DS_DATA.saveOrders(orders);
-        DS_DATA.addAudit(`Order ${activeOrder.id} status updated to ${next}`);
-        closeOrderModal();
-        renderOrders();
-        showToast(`Order ${activeOrder.id} status updated to "${next}"`, 'success');
-      }
-    }
-  </script>
+  <script src="js/module-commerce.js"></script>
 </body>
 </html>

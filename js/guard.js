@@ -40,10 +40,14 @@
     window.addEventListener(event, resetActivity, { passive: true });
   }
 
-  setInterval(() => {
+  const idleTimer = setInterval(() => {
     if (DS_AUTH.isAuthenticated() && Date.now() - lastActivity >= 5 * 60 * 1000 &&
         !document.getElementById('ds-idle-modal')) showIdleWarning();
   }, 5000);
+  window.addEventListener('ds:session-ended', () => {
+    clearInterval(idleTimer);
+    dismissIdleWarning();
+  });
 
   function showIdleWarning() {
     const backdrop = document.createElement('div');
@@ -79,7 +83,7 @@
       message.textContent = 'Your session will end in ' + remaining + ' seconds due to inactivity.';
       if (remaining <= 0) {
         dismissIdleWarning();
-        DS_AUTH.endSession('idle');
+        DS_AUTH.logout('idle');
       }
     }
     update();

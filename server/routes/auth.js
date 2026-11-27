@@ -2,6 +2,7 @@ const express = require('express');
 const { rateLimit } = require('express-rate-limit');
 const bcrypt = require('bcryptjs');
 const jwt = require('jsonwebtoken');
+const { randomUUID } = require('node:crypto');
 const { appendAudit } = require('../audit');
 const { HttpError, rateLimitResponse } = require('../http');
 const { requireAuth, findUser, publicUser, issuer } = require('../middleware/auth');
@@ -62,9 +63,13 @@ function authRoutes() {
       if (user.status !== 'Active') return { inactive: true };
 
       const identity = publicUser(user);
+      const sessionId = randomUUID();
       const token = jwt.sign({ role: identity.role, shopId: identity.shopId }, jwtSecret, {
-        algorithm: 'HS256', issuer, subject: String(identity.id), expiresIn: '30m'
+        algorithm: 'HS256', issuer, subject: String(identity.id), expiresIn: '30m', jwtid: sessionId
       });
+      db.prepare('DELETE FROM auth_sessions WHERE expires_at <= ?').run(Math.floor(Date.now() / 1000));
+      db.prepare('INSERT INTO auth_sessions (id, user_id, expires_at) VALUES (?, ?, ?)')
+        .run(sessionId, user.id, jwt.decode(token).exp);
       appendAudit(db, { actor: identity, action: 'AUTH_LOGIN_SUCCESS', target: 'user:' + identity.id });
       return { token, user: identity };
     }).immediate();
@@ -79,6 +84,14 @@ function authRoutes() {
   });
 
   router.get('/me', requireAuth, (req, res) => res.json(req.user));
+  router.post('/logout', requireAuth, (req, res) => {
+    const db = req.app.locals.db;
+    db.transaction(() => {
+      db.prepare('UPDATE auth_sessions SET revoked = 1 WHERE id = ?').run(req.sessionId);
+      appendAudit(db, { actor: req.user, action: 'AUTH_LOGOUT', target: 'user:' + req.user.id });
+    }).immediate();
+    res.json({ message: 'Signed out' });
+  });
   return router;
 }
 

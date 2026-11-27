@@ -1,4 +1,4 @@
-// Hiding UI is not a security control; real enforcement is done server-side in the backend phase.
+// Client controls guide interaction. The server validates and authorizes protected operations.
 
 /**
  * Dukaan Saathi - Global UI Interactions & Sanitization Utilities
@@ -25,37 +25,39 @@ function sanitizeNumber(val, fallback = 0) {
  * Shared Validators
  */
 const DS_VALIDATORS = {
+  trimInput(value) {
+    return typeof value === 'string' ? value.trim().replace(/\s+/g, ' ') : '';
+  },
   // Amount > 0 and <= Rs. 500,000
   validateAmount(val) {
     const num = Number(val);
-    return !isNaN(num) && num > 0 && num <= 500000;
+    return Number.isSafeInteger(num) && num > 0 && num <= 500000;
   },
 
   // Pakistani mobile format e.g. 0300-1234567 or 03001234567
   validatePhone(phone) {
     if (!phone) return false;
-    const clean = phone.replace(/[\s-]/g, '');
-    return /^03\d{9}$/.test(clean);
+    return typeof phone === 'string' && /^03\d{2}-?\d{7}$/.test(phone.trim());
   },
 
   // Customer or merchant name (2-50 characters)
   validateName(name) {
     if (!name || typeof name !== 'string') return false;
-    const clean = name.trim();
-    return clean.length >= 2 && clean.length <= 50;
+    const clean = this.trimInput(name);
+    return clean.length >= 2 && clean.length <= 50 && !/[<>\u0000-\u001f\u007f]/.test(clean);
   },
 
   // Ledger note (max 120 characters)
   validateNote(note) {
     if (!note) return true; // Optional
-    return String(note).trim().length <= 120;
+    return typeof note === 'string' && this.trimInput(note).length <= 120 && !/[<>\u0000-\u001f\u007f]/.test(note);
   },
 
   // CSV Formula Injection Neutralization (=, +, -, @)
   neutralizeCsvCell(val) {
     if (val === null || val === undefined) return '';
     const str = String(val);
-    if (/^[=+\-@]/.test(str)) {
+    if (/^[\s\u0000-\u001f]*[=+\-@]/.test(str) || /^[\t\r\n]/.test(str)) {
       return "'" + str;
     }
     return str;
@@ -64,6 +66,10 @@ const DS_VALIDATORS = {
 
 document.addEventListener('DOMContentLoaded', function() {
   'use strict';
+  // Remove sensitive browser data retained by older frontend-only versions.
+  for (const key of Object.keys(localStorage)) {
+    if (key !== 'ds-theme' && (key.startsWith('ds_') || key.startsWith('ds-'))) localStorage.removeItem(key);
+  }
 
   // 1. Theme Toggle Setup
   initThemeToggles();

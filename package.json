@@ -10,7 +10,7 @@
     "db:setup": "node db/setup.js",
     "db:backup": "node db/backup.js",
     "start": "node server/app.js",
-    "test": "node --test tests/api.test.js",
+    "test": "node --test tests/api.test.js tests/assessment.test.js tests/final.test.js",
     "package:submission": "node scripts/make-submission.js"
   },
   "dependencies": {
@@ -25,6 +25,7 @@
     "better-sqlite3": "^11.10.0"
   },
   "devDependencies": {
-    "archiver": "^8.0.0"
+    "archiver": "^8.0.0",
+    "jsdom": "^26.1.0"
   }
 }

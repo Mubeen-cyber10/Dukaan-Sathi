@@ -41,6 +41,22 @@ function khataRoutes() {
     if (req.user.shopId === null) return next(notFound());
     next();
   }];
+  router.get('/activity', ownerOnly, (req, res) => {
+    const entries = req.app.locals.db.prepare(`
+      SELECT id, ts AS time, action, target, detail
+      FROM audit_log WHERE actor_id = ? ORDER BY id DESC LIMIT 30
+    `).all(req.user.id);
+    res.json(entries);
+  });
+  router.get('/collections', ownerOnly, (req, res) => {
+    const rows = req.app.locals.db.prepare(`
+      SELECT date(created_at, '+5 hours') AS day, SUM(amount) AS amount
+      FROM khata_entries WHERE shop_id = ? AND type = 'payment'
+      AND date(created_at, '+5 hours') >= date('now', '+5 hours', '-6 days')
+      GROUP BY day ORDER BY day
+    `).all(req.user.shopId);
+    res.json(rows);
+  });
 
   router.get('/customers', ownerOnly, (req, res) => {
     const { view } = v.validate(req.query, { view: v.optional(v.oneOf('summary'), null) });

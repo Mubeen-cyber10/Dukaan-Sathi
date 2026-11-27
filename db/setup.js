@@ -4,6 +4,9 @@ const path = require('node:path');
 const dotenv = require('dotenv');
 const { databasePath, openDb } = require('../server/db');
 const { seed } = require('./seed');
+const { migrate } = require('./migrate');
+const { seedAdmin } = require('./admin-seed');
+const { seedCommerce } = require('./commerce-seed');
 
 function setupDb(filename = databasePath()) {
   fs.mkdirSync(path.dirname(filename), { recursive: true });
@@ -12,7 +15,12 @@ function setupDb(filename = databasePath()) {
     const db = openDb(staging, { fileMustExist: false });
     try {
       db.exec(fs.readFileSync(path.join(__dirname, 'schema.sql'), 'utf8'));
-      db.transaction(() => seed(db)).immediate();
+      migrate(db);
+      db.transaction(() => {
+        seed(db);
+        seedAdmin(db);
+        seedCommerce(db);
+      }).immediate();
     } finally {
       db.close();
     }

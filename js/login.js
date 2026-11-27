@@ -53,8 +53,9 @@ document.querySelectorAll('.demo-fill-btn').forEach(button => {
 form.addEventListener('submit', async event => {
   event.preventDefault();
   if (submit.disabled) return;
-  const validEmail = email.validity.valid;
-  const hasPassword = Boolean(password.value);
+  email.value = email.value.trim().toLowerCase();
+  const validEmail = email.validity.valid && Boolean(email.value);
+  const hasPassword = password.value.length >= 8 && password.value.length <= 64;
   document.getElementById('email-error').classList.toggle('hidden', validEmail);
   document.getElementById('password-error').classList.toggle('hidden', hasPassword);
   if (!validEmail || !hasPassword) return;
@@ -78,6 +79,10 @@ form.addEventListener('submit', async event => {
 });
 
 const forgot = document.getElementById('modal-forgot-backdrop');
+window.addEventListener('pagehide', () => {
+  clearInterval(countdown);
+  password.value = '';
+});
 document.getElementById('btn-forgot-password').addEventListener('click', () => forgot.classList.add('modal-backdrop--open'));
 for (const id of ['modal-forgot-close', 'modal-forgot-ok']) {
   document.getElementById(id).addEventListener('click', () => forgot.classList.remove('modal-backdrop--open'));

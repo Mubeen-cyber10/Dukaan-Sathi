@@ -62,7 +62,7 @@
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
             <span>Live Directory &UpperRightArrow;</span>
           </a>
-        </nav>
+        <a class="sidebar-link" href="admin-assessment.html">Security Assessment</a></nav>
       </div>
 
       <div class="text-xs text-muted text-center" style="padding: 10px; background: var(--surface-2); border-radius: var(--radius-sm); border: 1px solid var(--border);">
@@ -142,7 +142,7 @@
         </div>
 
         <!-- SHOPS TABLE -->
-        <div class="table-container card">
+        <div class="table-container card" style="display:block;overflow-x:auto;">
           <table class="data-table">
             <thead>
               <tr>
@@ -434,5 +434,5 @@
       renderShops();
     });
   </script>
-</body>
+<nav class="mobile-tab-bar"><a class="tab-item" href="admin-dashboard.html">Overview</a><a class="tab-item" href="admin-shops.html">Shops</a><a class="tab-item" href="admin-assessment.html">Assessment</a><button class="tab-item logout-btn" type="button">Log Out</button></nav></body>
 </html>

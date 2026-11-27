@@ -62,7 +62,7 @@
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>
             <span>Register Dukaan</span>
           </a>
-        </nav>
+        <a class="sidebar-link" href="app-disputes.html">Support cases</a></nav>
       </div>
 
       <div class="text-xs text-muted text-center">
@@ -125,7 +125,7 @@
           <!-- RESTRICTED FUNCTION DEMO BUTTON -->
           <div style="padding: 10px 16px; background: var(--surface-2); border: 1px solid var(--border); border-radius: var(--radius-sm); display: flex; align-items: center; gap: 12px;">
             <div class="text-xs text-muted"><strong>Security Lab:</strong> Restricted function test:</div>
-            <button type="button" class="btn btn--outline btn--sm" id="btn-demo-restricted-action" style="color: var(--danger); border-color: var(--danger);">
+            <button type="button" class="btn btn--outline btn--sm" id="btn-demo-restricted-action" style="color: var(--danger); border-color: var(--danger); white-space: normal; flex-shrink: 0;">
               Try approving a shop (demo)
             </button>
           </div>
@@ -206,39 +206,7 @@
               <span class="badge badge--settled">7-Day Trend</span>
             </div>
 
-            <div class="chart-container">
-              <div class="chart-bar-group">
-                <div class="chart-bar" style="height: 45%;"><span class="chart-tooltip">Mon: Rs. 8,500</span></div>
-                <span class="text-xs text-muted">Mon</span>
-              </div>
-              <div class="chart-bar-group">
-                <div class="chart-bar" style="height: 65%;"><span class="chart-tooltip">Tue: Rs. 12,000</span></div>
-                <span class="text-xs text-muted">Tue</span>
-              </div>
-              <div class="chart-bar-group">
-                <div class="chart-bar" style="height: 35%;"><span class="chart-tooltip">Wed: Rs. 6,000</span></div>
-                <span class="text-xs text-muted">Wed</span>
-              </div>
-              <div class="chart-bar-group">
-                <div class="chart-bar" style="height: 80%;"><span class="chart-tooltip">Thu: Rs. 15,000</span></div>
-                <span class="text-xs text-muted">Thu</span>
-              </div>
-              <div class="chart-bar-group">
-                <div class="chart-bar" style="height: 75%;"><span class="chart-tooltip">Fri: Rs. 14,000</span></div>
-                <span class="text-xs text-muted">Fri</span>
-              </div>
-              <div class="chart-bar-group">
-                <div class="chart-bar" style="height: 95%; background-color: var(--primary);"><span class="chart-tooltip">Sat: Rs. 18,500</span></div>
-                <span class="text-xs text-muted">Sat</span>
-              </div>
-              <div class="chart-bar-group">
-                <div class="chart-bar" style="height: 55%;"><span class="chart-tooltip">Sun: Rs. 10,000</span></div>
-                <span class="text-xs text-muted">Sun</span>
-              </div>
-            </div>
-          </div>
-
-          <!-- RECENT AUDIT ACTIVITY -->
+            <div class="chart-container" id="collections-chart" aria-label="Payments received in the last seven days"></div></div><!-- RECENT AUDIT ACTIVITY -->
           <div class="card">
             <div class="flex justify-between items-center mb-16">
               <h3 class="font-bold text-lg">Recent Store Activity</h3>
@@ -276,7 +244,7 @@
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
       <span>Reports</span>
     </a>
-  </nav>
+  <a class="sidebar-link" href="app-disputes.html">Support cases</a></nav>
 
   <script src="js/data.js"></script>
   <script src="js/audit.js"></script>
@@ -307,6 +275,27 @@
           `${summary.creditsToday} credit sales, ${summary.paymentsCountToday} payments →`;
       }).catch(showLoadError);
 
+      apiFetch('/api/khata/collections').then(rows => {
+        const chart = document.getElementById('collections-chart');
+        const maximum = Math.max(1, ...rows.map(row => row.amount));
+        const date = new Date();
+        for (let offset = 6; offset >= 0; offset--) {
+          const day = new Date(date.getTime() - offset * 86400000).toLocaleDateString('en-CA', { timeZone: 'Asia/Karachi' });
+          const amount = rows.find(row => row.day === day)?.amount || 0;
+          const group = document.createElement('div');
+          group.className = 'chart-bar-group';
+          const bar = document.createElement('div');
+          bar.className = 'chart-bar';
+          bar.style.height = Math.max(1, amount / maximum * 100) + '%';
+          bar.title = day + ' · ' + formatMoney(amount);
+          const label = document.createElement('span');
+          label.className = 'text-xs text-muted';
+          label.textContent = day.slice(5);
+          group.append(bar, label);
+          chart.append(group);
+        }
+      }).catch(showLoadError);
+
       // Bell notification click
       document.getElementById('btn-bell').addEventListener('click', () => {
         showToast('All store notifications are up to date.', 'primary');
@@ -324,9 +313,12 @@
       // Render Dashboard Audit List SAFELY with DOM manipulation
       const auditList = document.getElementById('audit-list');
       auditList.replaceChildren();
-      const auditData = DS_DATA.getAudit().slice(0, 4);
+      const auditData = await apiFetch('/api/khata/activity').catch(error => {
+        showLoadError(error);
+        return [];
+      });
 
-      auditData.forEach(item => {
+      auditData.slice(0, 4).forEach(item => {
         const row = document.createElement('div');
         row.style.cssText = 'padding: 10px 12px; background: var(--surface-2); border-radius: var(--radius-sm);';
         row.className = 'flex justify-between items-center text-sm';
@@ -334,18 +326,18 @@
         const left = document.createElement('div');
         const text = document.createElement('div');
         text.className = 'font-medium';
-        text.textContent = item.text;
+        text.textContent = item.action.replaceAll('_', ' ') + ' · ' + item.target;
 
         const time = document.createElement('div');
         time.className = 'text-xs text-muted';
-        time.textContent = item.time;
+        time.textContent = new Date(item.time).toLocaleString('en-PK');
 
         left.appendChild(text);
         left.appendChild(time);
 
         const badge = document.createElement('span');
         badge.className = 'badge badge--role';
-        badge.textContent = item.actor;
+        badge.textContent = 'Shop Owner';
 
         row.appendChild(left);
         row.appendChild(badge);

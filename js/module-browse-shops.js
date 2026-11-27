@@ -39,6 +39,10 @@ document.addEventListener('DOMContentLoaded', () => {
     button.type = 'button';
     card.addEventListener('click', () => openShop(shop, button));
     actions.append(button);
+    const storefront = node('a', 'btn btn--primary btn--sm w-full mt-8', 'Open storefront');
+    storefront.href = 'storefront.html?shop=' + encodeURIComponent(shop.id);
+    storefront.addEventListener('click', event => event.stopPropagation());
+    actions.append(storefront);
     card.append(info, actions);
     return card;
   }

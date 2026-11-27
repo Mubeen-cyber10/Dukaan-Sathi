@@ -109,6 +109,9 @@ function adminShopRoutes() {
         status, status === 'Rejected' ? reason : null, shopId
       );
       db.prepare('UPDATE users SET status = ? WHERE id = ?').run(status, shop.owner_id);
+      if (status !== 'Active') {
+        db.prepare('UPDATE auth_sessions SET revoked = 1 WHERE user_id = ?').run(shop.owner_id);
+      }
       appendAudit(db, {
         actor: req.user, action: 'SHOP_STATUS_CHANGED', target: 'shop:' + shopId,
         detail: JSON.stringify({ status, ...(reason && { reason }) })

@@ -1,20 +1,15 @@
-# Activity 5 — Secure Coding Practices
+# Secure coding activity
 
-The Activity 5 frontend checks now run alongside Activity 6 server validation and authorization. Registration validates required shop and owner fields, trims names and addresses, checks mobile and email formats, and rejects angle brackets. Khata entries require a positive whole amount and a short note. Sign-in validates email and password fields. Server routes independently enforce these rules.
+The provided file Project Activity 5.pdf describes secure coding. The final manual labels that subject Development Activity 6. Both refer to the same work in this project.
 
-User supplied text in the registration status card, shop directory, admin queue, khata timeline, and toasts is rendered with DOM creation and `textContent`. The registration document selector screens the filename, extension, MIME type, and size in the browser without reading or uploading the file. The password strength helper reports Weak, Moderate, or Strong feedback. The registration form checks password confirmation before sending the password once to the API. The JWT is stored in `sessionStorage`, and logout clears that session.
+Registration and Khata validate required fields, lengths, expected formats, normalized text and integer amounts. Login validates email and password fields before contacting the server. Password contents are preserved for authentication rather than normalized as ordinary text.
 
-## Test cases
+User-controlled names, descriptions and notes use DOM creation and textContent in the directory, registration status, ledger, support cases and admin lists. Test inputs include <script>alert(1)</script>, <img src=x onerror=alert(1)>, "><svg onload=alert(1)>, <b>bold</b>, javascript:alert(1), and ' OR '1'='1. Angle-bracket submissions are rejected. Legacy stored markup is displayed as literal text.
 
-| Feature | Input | Expected | Actual |
-| --- | --- | --- | --- |
-| Shop name | Whitespace only | Submission blocked | Code inspection confirms `textRule` rejects names below 3 characters; browser observation pending |
-| Name normalization | Repeated inner spaces | Collapsed before storage | Server `text()` normalizes spaces; browser observation pending |
-| XSS note | `<script>alert(1)</script>` | Validation rejects angle brackets | API validation code rejects angle brackets; browser observation pending |
-| File type | `.exe` or `file.exe.png` | Selection rejected | Client extension rule inspected; browser observation pending |
-| File size | 3 MB PDF | Selection rejected | Client 2 MB limit inspected; browser observation pending |
-| File type | Valid `.png` with `image/png` | Accepted locally | Client MIME rule inspected; browser observation pending |
-| Password feedback | Short, medium, long varied passwords | Weak, Moderate, Strong | Helper outputs verified with a local JavaScript harness; browser observation pending |
-| Storage | Login then logout | Token present, then session empty | `DS_AUTH.logout` clears sessionStorage; browser observation pending |
+The optional document selector allows JPG, JPEG, PNG and PDF with a 2 MB limit, nonzero size, matching MIME type, filename length bounds and executable double-extension rejection. No file content is read or uploaded. It is browser screening.
 
-Frontend checks help users correct inputs. The server validates and authorizes every API request. Browser observation remains pending because the saved browser permission blocks localhost access.
+The instructor's password_strength_helper.js implementation is used unchanged. The registration form displays its Weak, Moderate and Strong feedback, checks confirmation, and clears both password fields after submission and on page exit.
+
+Only the JWT and minimal name/role profile are retained in sessionStorage. The theme is the only application data retained in localStorage. Legacy browser data is removed on load. Server session revocation and UI cleanup are tested separately.
+
+Automated DOM tests record actual results for whitespace rejection, normalized storage, strength feedback, executable double extensions, oversized/empty/mismatched files, accepted PNG, cleared passwords and safe stored-markup display. See evidence/tests-output.txt and FINAL_PROJECT.md. Browser screenshots remain a distinct verification requirement.

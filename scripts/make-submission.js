@@ -1,13 +1,13 @@
 const fs = require('node:fs');
 const path = require('node:path');
-const { ZipArchive } = require('archiver');
 const { memberModule, index, demoScript } = require('./submission-content');
+const { prepareDatabase } = require('./prepare-database');
 
 const root = path.join(__dirname, '..');
 const output = path.join(root, 'submission');
 const people = [
-  ['mubeen', 'Muhammad_Mubeen_23F-3055_Activity6'],
-  ['ahmad', 'Ahmad_Abdullah_23F-3027_Activity6']
+  ['mubeen', 'Muhammad_Mubeen_23F-3055_Final_Project'],
+  ['ahmad', 'Ahmad_Abdullah_23F-3027_Final_Project']
 ];
 const rootFiles = fs.readdirSync(root).filter(name => name.endsWith('.html'));
 const files = [
@@ -15,10 +15,10 @@ const files = [
   'package.json', 'package-lock.json', 'README.md'
 ];
 const directories = ['css', 'js', 'server', 'tests', 'scripts', 'docs', 'evidence'];
-const dbFiles = ['schema.sql', 'seed.js', 'setup.js', 'backup.js', 'dukaan-dump.sql'];
-const backup = path.join(root, 'db', 'backups', 'dukaan-backup-' + new Date().toISOString().slice(0, 10) + '.db');
+const dbFiles = fs.readdirSync(path.join(root, 'db')).filter(name => /\.(js|sql)$/.test(name));
 
-async function packageOne(key, name) {
+async function packageOne(key, name, backup) {
+  const { ZipArchive } = await import('archiver');
   const destination = path.join(output, name + '.zip');
   const stream = fs.createWriteStream(destination);
   const archive = new ZipArchive({ zlib: { level: 9 } });
@@ -36,18 +36,20 @@ async function packageOne(key, name) {
   archive.append(index, { name: name + '/SUBMISSION_INDEX.md' });
   archive.append(demoScript, { name: name + '/DEMO_SCRIPT.md' });
   archive.append(memberModule(key), { name: name + '/MY_MODULE/README.md' });
-  await archive.finalize();
-  await new Promise((resolve, reject) => {
-    stream.once('finish', resolve);
+  const completed = new Promise((resolve, reject) => {
+    stream.once('close', resolve);
     stream.once('error', reject);
+    archive.once('error', reject);
   });
+  await archive.finalize();
+  await completed;
   console.log(destination + ' | files=' + count + ' | bytes=' + fs.statSync(destination).size);
 }
 
 async function main() {
   fs.mkdirSync(output, { recursive: true });
-  if (!fs.existsSync(backup)) throw new Error('Missing fresh seed backup: ' + backup);
-  for (const [key, name] of people) await packageOne(key, name);
+  const backup = await prepareDatabase();
+  for (const [key, name] of people) await packageOne(key, name, backup);
 }
 
 main().catch(error => {
