@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dependency and Security Assessment – Dukaan Saathi</title>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; script-src 'self' 'unsafe-inline'; img-src 'self' data:; base-uri 'self'; form-action 'self'">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="js/theme.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/guard.js"></script>
+</head>
+<body class="page-fade">
+  <div class="app-layout">
+    <aside class="app-sidebar">
+      <div>
+        <a class="brand-logo mb-24" href="admin-dashboard.html"><span class="brand-icon">DS</span><span>Dukaan Saathi</span></a>
+        <div class="mb-16" style="padding: 12px; background: var(--surface-2); border-radius: var(--radius-sm);">
+          <div class="text-xs text-muted">SIGNED IN AS</div>
+          <div id="assessment-user" class="font-bold text-sm"></div>
+          <span class="badge badge--due mt-4">Super Admin</span>
+        </div>
+        <nav class="sidebar-nav" aria-label="Admin navigation">
+          <a class="sidebar-link" href="admin-dashboard.html">Overview</a>
+          <a class="sidebar-link" href="admin-shops.html">Shop Approvals</a>
+          <a class="sidebar-link" href="admin-plans.html">Subscription Plans</a>
+          <a class="sidebar-link" href="admin-disputes.html">Disputes</a>
+          <a class="sidebar-link" href="admin-audit.html">Hash Chain Audit</a>
+          <a class="sidebar-link" href="admin-security.html">Security Center</a>
+          <a class="sidebar-link sidebar-link--active" href="admin-assessment.html" aria-current="page">Security Assessment</a>
+        </nav>
+      </div>
+      <button type="button" class="btn btn--ghost logout-btn">Log Out</button>
+    </aside>
+    <main class="app-main">
+      <header class="app-topbar">
+        <h1 class="text-lg font-bold">Security Assessment</h1>
+        <button type="button" class="theme-toggle btn btn--ghost" aria-label="Toggle theme">◐</button>
+      </header>
+      <div class="app-content">
+        <div class="mb-24">
+          <a href="admin-dashboard.html" class="text-sm text-muted">Back to overview</a>
+          <h2 class="text-3xl font-extrabold mb-8">Dependencies and exposure</h2>
+          <p class="text-muted text-sm">Inspect module dependencies and calculate Weighted Security Exposure Scores using the course scoring table.</p>
+        </div>
+
+        <section class="card mb-24" aria-labelledby="dependency-title">
+          <div class="flex justify-between flex-wrap items-center gap-16 mb-16">
+            <h2 id="dependency-title" class="text-xl font-bold">Module dependencies</h2>
+            <div>
+              <label class="form-label" for="dependency-module">Module</label>
+              <select class="input" id="dependency-module">
+                <option value="mubeen">Shop registration and approval</option>
+                <option value="ahmad">Digital Khata</option>
+              </select>
+            </div>
+          </div>
+          <p class="text-xs text-muted mb-16">A row depends on a column. Arrows point from the component to the component it needs. The diagonal is zero.</p>
+          <div style="display:block;overflow-x:auto;" class="table-container mb-24"><table class="data-table"><caption class="text-sm font-bold mb-8">Components and direct dependencies</caption><thead><tr><th>Symbol</th><th>Component and responsibility</th><th>Directly depends on</th><th>Reason</th></tr></thead><tbody id="dependency-components"></tbody></table></div>
+          <div style="display:block;overflow-x:auto;" class="table-container mb-24"><table class="data-table" id="dependency-matrix"><caption class="text-sm font-bold mb-8">Dependency matrix</caption></table></div>
+          <h3 class="font-bold mb-8">Directed dependency graph</h3>
+          <div id="dependency-graph" style="overflow-x: auto;" class="mb-16"></div>
+          <div id="dependency-edges" class="text-xs text-muted mb-24"></div>
+          <div class="mb-24">
+            <label class="form-label" for="failed-component">Inspect component failure</label>
+            <select class="input" id="failed-component" style="max-width: 420px;"></select>
+            <p id="failure-impact" class="text-sm mt-12" aria-live="polite"></p>
+          </div>
+          <div id="failure-scenarios"></div>
+          <p id="critical-component" class="text-sm mb-16"></p>
+          <p id="dependency-reflection" class="text-sm text-muted"></p>
+        </section>
+
+        <section class="card mb-24" aria-labelledby="wses-title">
+          <div class="flex justify-between flex-wrap gap-16 mb-12">
+            <h2 id="wses-title" class="text-xl font-bold">Weighted Security Exposure Score</h2>
+            <button type="button" class="btn btn--outline btn--sm" id="reset-scores">Reset assessment</button>
+          </div>
+          <p class="text-sm mb-8">Score = accessibility × 2 + data sensitivity × 3 + past incidents × 2 + complexity × 1.</p>
+          <p class="text-xs text-muted mb-16">Low = 1, Medium = 3, High = 5. Totals range from 8 to 40. Scores help compare priorities within this model. They are analyst judgments and do not measure the probability of a breach.</p>
+          <p class="text-xs text-muted mb-16">The initial incident score is 1 for every component because no deployed incident history was supplied. Development findings are recorded in the final review. Changing a score updates the calculations and ranking for this page session.</p>
+          <div style="display:block;overflow-x:auto;" class="table-container mb-24"><table class="data-table"><caption class="text-sm font-bold mb-8">Editable component factors</caption><thead><tr><th>Component</th><th>Accessibility × 2</th><th>Sensitivity × 3</th><th>Incidents × 2</th><th>Complexity × 1</th><th>Total</th></tr></thead><tbody id="exposure-inputs"></tbody></table></div>
+          <h3 class="font-bold mb-12">Component ranking</h3>
+          <div style="display:block;overflow-x:auto;" class="table-container"><table class="data-table"><thead><tr><th>Rank</th><th>Component</th><th>Calculation</th><th>Score</th></tr></thead><tbody id="exposure-ranking" aria-live="polite"></tbody></table></div>
+          <p id="exposure-priority" class="text-sm mt-16" aria-live="polite"></p>
+        </section>
+      </div>
+    </main>
+  </div>
+  <script src="js/ui.js"></script>
+  <script src="js/assessment-model.js"></script>
+  <script src="js/module-assessment.js"></script>
+<nav class="mobile-tab-bar"><a class="tab-item" href="admin-dashboard.html">Overview</a><a class="tab-item" href="admin-shops.html">Shops</a><a class="tab-item" href="admin-security.html">Security</a><a class="tab-item" href="admin-assessment.html">Assessment</a><button type="button" class="tab-item logout-btn">Log Out</button></nav></body>
+</html>

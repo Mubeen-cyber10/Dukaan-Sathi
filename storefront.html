@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shop Storefront – Dukaan Saathi</title>
+  <meta name="description" content="Browse a local shop's available products and place a Cash on Delivery order.">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; script-src 'self' 'unsafe-inline'; img-src 'self' data:; base-uri 'self'; form-action 'self'">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="js/theme.js"></script>
+  <script src="js/api.js"></script>
+</head>
+<body class="page-fade">
+  <header class="pub-header">
+    <div class="container pub-navbar">
+      <a href="index.html" class="brand-logo"><span>Dukaan Saathi</span></a>
+      <nav class="flex gap-16 items-center"><a href="browse-shops.html" class="nav-link">Browse Shops</a><a href="register-shop.html" class="nav-link">Register Shop</a><a href="login.html" class="btn btn--outline btn--sm">Shop login</a><button class="theme-toggle" aria-label="Toggle theme">◐</button></nav>
+    </div>
+  </header>
+  <main class="container" style="padding-top:40px;padding-bottom:48px;">
+    <a href="browse-shops.html" class="text-sm text-muted">← All shops</a>
+    <h1 class="text-3xl font-bold mt-16 mb-8" id="storefront-title">Shop storefront</h1>
+    <p id="storefront-description" class="text-muted mb-8"></p>
+    <p id="storefront-address" class="text-sm text-muted mb-24"></p>
+    <p id="commerce-load-error" class="text-danger mb-16" role="alert"></p>
+    <div class="grid-2" style="align-items:start;">
+      <section aria-label="Products"><div id="catalog-grid" class="grid-2"></div></section>
+      <section>
+        <div class="card mb-24">
+          <h2 class="font-bold text-xl mb-16">Your cart</h2>
+          <div id="cart-items"></div>
+          <p class="font-bold text-xl mt-16 mb-20">Total <span id="cart-total" class="tabular-nums">Rs. 0</span></p>
+          <h3 class="font-bold mb-12">Cash on Delivery checkout</h3>
+          <form id="checkout-form" method="post">
+            <div class="form-group"><label class="form-label" for="checkout-name">Customer name</label><input class="input" id="checkout-name" minlength="2" maxlength="50" autocomplete="name" required></div>
+            <div class="form-group"><label class="form-label" for="checkout-phone">Mobile number</label><input class="input" type="tel" id="checkout-phone" minlength="11" maxlength="12" pattern="03[0-9]{2}-?[0-9]{7}" placeholder="0300-1234567" autocomplete="off" required></div>
+            <div class="form-group"><label class="form-label" for="checkout-address">Delivery address</label><textarea class="input" id="checkout-address" minlength="5" maxlength="120" rows="2" autocomplete="off" required></textarea></div>
+            <p class="text-xs text-muted mb-12">Pay the shop when your order is delivered. Keep the receipt reference private so you can track the order.</p>
+            <p id="checkout-error" class="text-sm text-danger mb-12" role="alert" aria-live="polite"></p>
+            <button class="btn btn--primary w-full" type="submit" id="checkout-submit" disabled>Place Cash on Delivery order</button>
+          </form>
+        </div>
+        <div id="checkout-result" class="card mb-24 hidden" aria-live="polite">
+          <h2 class="font-bold text-lg mb-8">Order placed</h2>
+          <p class="text-sm mb-8">Save this receipt reference. You will need it after leaving this page.</p>
+          <code id="order-receipt" style="overflow-wrap:anywhere;"></code>
+        </div>
+        <div class="card">
+          <h2 class="font-bold text-lg mb-16">Track an order</h2>
+          <form id="track-form" method="post">
+            <label class="form-label" for="track-receipt">Receipt reference</label>
+            <input class="input mb-12" id="track-receipt" minlength="48" maxlength="48" pattern="[a-f0-9]{48}" autocomplete="off" required>
+            <button type="submit" class="btn btn--outline">Check status</button>
+          </form>
+          <p id="tracking-result" class="text-sm mt-16" aria-live="polite"></p>
+        </div>
+      </section>
+    </div>
+  </main>
+  <footer class="container text-sm text-muted" style="padding-bottom:24px;">&copy; 2026 Dukaan Saathi</footer>
+  <script src="js/data.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/module-commerce.js"></script>
+</body>
+</html>

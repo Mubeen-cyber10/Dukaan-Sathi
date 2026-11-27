@@ -5,9 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Dashboard – Dukaan Saathi App</title>
   <meta name="description" content="Shop owner digital khata dashboard.">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; script-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'; base-uri 'self'; form-action 'self'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; script-src 'self' 'unsafe-inline'; img-src 'self' data:; base-uri 'self'; form-action 'self'">
+  <link rel="icon" href="data:,">
   <link rel="stylesheet" href="css/styles.css">
   <script src="js/theme.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/auth.js"></script>
   <script src="js/guard.js"></script>
 </head>
 <body class="page-fade">
@@ -25,7 +28,7 @@
 
         <div style="padding: 10px 14px; background: var(--surface-2); border-radius: var(--radius-sm);" class="mb-16">
           <div class="text-xs text-muted">ACTIVE SHOP</div>
-          <div class="font-bold text-sm" id="sb-shop-name">Bismillah General Store</div>
+          <div class="font-bold text-sm" id="sb-shop-name">Your shop</div>
           <div class="badge badge--role mt-4">Shop Owner</div>
         </div>
 
@@ -59,11 +62,11 @@
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>
             <span>Register Dukaan</span>
           </a>
-        </nav>
+        <a class="sidebar-link" href="app-disputes.html">Support cases</a></nav>
       </div>
 
       <div class="text-xs text-muted text-center">
-        Multan Tenant Isolated &bull; v2.4
+        Dukaan Saathi &bull; v2.4
       </div>
     </aside>
 
@@ -90,14 +93,14 @@
           <!-- User Menu Avatar Dropdown -->
           <div class="user-menu-wrapper">
             <button class="user-menu-trigger flex items-center gap-8 btn btn--ghost" style="padding: 4px 8px;">
-              <div class="avatar" style="width:34px; height:34px; font-size:0.8rem;">HA</div>
-              <span class="text-sm font-semibold" id="topbar-user-name">Hamza Ali</span>
+              <div class="avatar" id="dashboard-user-avatar" style="width:34px; height:34px; font-size:0.8rem;"></div>
+              <span class="text-sm font-semibold" id="topbar-user-name">Shop Owner</span>
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
             </button>
 
             <div class="user-menu-dropdown">
               <div style="padding: 8px 12px; border-bottom: 1px solid var(--border);" class="text-xs">
-                <div class="font-bold" id="dropdown-user-name">Hamza Ali</div>
+                <div class="font-bold" id="dropdown-user-name">Shop Owner</div>
                 <div class="text-muted">Shop Owner</div>
               </div>
               <a href="security.html" class="dropdown-item">
@@ -115,14 +118,14 @@
         <!-- GREETING BANNER -->
         <div class="mb-24 flex justify-between items-center flex-wrap gap-16">
           <div>
-            <h1 class="text-3xl font-extrabold" id="greeting-text">Welcome, Hamza Ali</h1>
-            <p class="text-muted text-sm mt-4">Here is your daily khata summary and store status for Bismillah General Store.</p>
+            <h1 class="text-3xl font-extrabold" id="greeting-text">Welcome</h1>
+            <p class="text-muted text-sm mt-4" id="greeting-summary">Here is your daily khata summary and store status.</p>
           </div>
 
           <!-- RESTRICTED FUNCTION DEMO BUTTON -->
           <div style="padding: 10px 16px; background: var(--surface-2); border: 1px solid var(--border); border-radius: var(--radius-sm); display: flex; align-items: center; gap: 12px;">
             <div class="text-xs text-muted"><strong>Security Lab:</strong> Restricted function test:</div>
-            <button type="button" class="btn btn--outline btn--sm" id="btn-demo-restricted-action" style="color: var(--danger); border-color: var(--danger);">
+            <button type="button" class="btn btn--outline btn--sm" id="btn-demo-restricted-action" style="color: var(--danger); border-color: var(--danger); white-space: normal; flex-shrink: 0;">
               Try approving a shop (demo)
             </button>
           </div>
@@ -138,8 +141,8 @@
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg>
               </div>
             </div>
-            <div class="text-2xl font-extrabold tabular-nums text-danger" id="stat-total-due">Rs. 55,800</div>
-            <div class="text-xs text-muted mt-8">Click to view 7 debtor accounts &rarr;</div>
+            <div class="text-2xl font-extrabold tabular-nums text-danger" id="stat-total-due">&mdash;</div>
+            <div class="text-xs text-muted mt-8">View accounts with balances due &rarr;</div>
           </a>
 
           <!-- Card 2: Navigates to app-khata.html?filter=settled -->
@@ -150,7 +153,7 @@
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
               </div>
             </div>
-            <div class="text-2xl font-extrabold tabular-nums text-success" id="stat-received-today">Rs. 4,000</div>
+            <div class="text-2xl font-extrabold tabular-nums text-success" id="stat-received-today">&mdash;</div>
             <div class="text-xs text-muted mt-8">Click to view settled accounts &rarr;</div>
           </a>
 
@@ -162,20 +165,20 @@
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
               </div>
             </div>
-            <div class="text-2xl font-extrabold tabular-nums" id="stat-customer-dues">7</div>
-            <div class="text-xs text-muted mt-8">Out of 10 total registered &rarr;</div>
+            <div class="text-2xl font-extrabold tabular-nums" id="stat-customer-dues">&mdash;</div>
+            <div class="text-xs text-muted mt-8" id="stat-customer-count">View customer accounts &rarr;</div>
           </a>
 
           <!-- Card 4: Navigates to app-khata.html -->
           <a href="app-khata.html" class="card card--interactive flex flex-col justify-between">
             <div class="flex justify-between items-center mb-12">
-              <span class="text-xs text-muted font-semibold uppercase">Entries Logged</span>
+              <span class="text-xs text-muted font-semibold uppercase">Entries Logged Today</span>
               <div class="brand-icon" style="width:32px; height:32px; background: var(--surface-2); color: var(--text);">
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
               </div>
             </div>
-            <div class="text-2xl font-extrabold tabular-nums" id="stat-entries-today">5</div>
-            <div class="text-xs text-muted mt-8">3 credit sales, 2 payments &rarr;</div>
+            <div class="text-2xl font-extrabold tabular-nums" id="stat-entries-today">&mdash;</div>
+            <div class="text-xs text-muted mt-8" id="stat-entry-breakdown">View ledger &rarr;</div>
           </a>
         </div>
 
@@ -203,39 +206,7 @@
               <span class="badge badge--settled">7-Day Trend</span>
             </div>
 
-            <div class="chart-container">
-              <div class="chart-bar-group">
-                <div class="chart-bar" style="height: 45%;"><span class="chart-tooltip">Mon: Rs. 8,500</span></div>
-                <span class="text-xs text-muted">Mon</span>
-              </div>
-              <div class="chart-bar-group">
-                <div class="chart-bar" style="height: 65%;"><span class="chart-tooltip">Tue: Rs. 12,000</span></div>
-                <span class="text-xs text-muted">Tue</span>
-              </div>
-              <div class="chart-bar-group">
-                <div class="chart-bar" style="height: 35%;"><span class="chart-tooltip">Wed: Rs. 6,000</span></div>
-                <span class="text-xs text-muted">Wed</span>
-              </div>
-              <div class="chart-bar-group">
-                <div class="chart-bar" style="height: 80%;"><span class="chart-tooltip">Thu: Rs. 15,000</span></div>
-                <span class="text-xs text-muted">Thu</span>
-              </div>
-              <div class="chart-bar-group">
-                <div class="chart-bar" style="height: 75%;"><span class="chart-tooltip">Fri: Rs. 14,000</span></div>
-                <span class="text-xs text-muted">Fri</span>
-              </div>
-              <div class="chart-bar-group">
-                <div class="chart-bar" style="height: 95%; background-color: var(--primary);"><span class="chart-tooltip">Sat: Rs. 18,500</span></div>
-                <span class="text-xs text-muted">Sat</span>
-              </div>
-              <div class="chart-bar-group">
-                <div class="chart-bar" style="height: 55%;"><span class="chart-tooltip">Sun: Rs. 10,000</span></div>
-                <span class="text-xs text-muted">Sun</span>
-              </div>
-            </div>
-          </div>
-
-          <!-- RECENT AUDIT ACTIVITY -->
+            <div class="chart-container" id="collections-chart" aria-label="Payments received in the last seven days"></div></div><!-- RECENT AUDIT ACTIVITY -->
           <div class="card">
             <div class="flex justify-between items-center mb-16">
               <h3 class="font-bold text-lg">Recent Store Activity</h3>
@@ -273,21 +244,57 @@
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
       <span>Reports</span>
     </a>
-  </nav>
+  <a class="sidebar-link" href="app-disputes.html">Support cases</a></nav>
 
   <script src="js/data.js"></script>
   <script src="js/audit.js"></script>
-  <script src="js/auth.js"></script>
   <script src="js/ui.js"></script>
   <script>
-    document.addEventListener('DOMContentLoaded', () => {
-      // Set user name dynamically from session
+    document.addEventListener('DOMContentLoaded', async () => {
+      if (!await DS_AUTH.ready) return;
       const user = DS_AUTH.getUser();
-      if (user) {
-        document.getElementById('greeting-text').textContent = `Welcome, ${user.name}`;
-        document.getElementById('topbar-user-name').textContent = user.name;
-        document.getElementById('dropdown-user-name').textContent = user.name;
+      document.getElementById('greeting-text').textContent = `Welcome, ${user.name}`;
+      document.getElementById('topbar-user-name').textContent = user.name;
+      document.getElementById('dropdown-user-name').textContent = user.name;
+      document.getElementById('dashboard-user-avatar').textContent = getInitials(user.name);
+
+      function showLoadError(error) {
+        if (error.status !== 401) showToast(error.message, 'danger');
       }
+      apiFetch('/api/shops/mine').then(shop => {
+        document.getElementById('sb-shop-name').textContent = shop.name;
+        document.getElementById('greeting-summary').textContent = `Here is your daily khata summary and store status for ${shop.name}.`;
+      }).catch(showLoadError);
+      apiFetch('/api/khata/customers?view=summary').then(summary => {
+        document.getElementById('stat-total-due').textContent = formatMoney(summary.totalDue);
+        document.getElementById('stat-received-today').textContent = formatMoney(summary.paymentsToday);
+        document.getElementById('stat-customer-dues').textContent = summary.customersWithDues;
+        document.getElementById('stat-customer-count').textContent = `Out of ${summary.customerCount} total registered →`;
+        document.getElementById('stat-entries-today').textContent = summary.creditsToday + summary.paymentsCountToday;
+        document.getElementById('stat-entry-breakdown').textContent =
+          `${summary.creditsToday} credit sales, ${summary.paymentsCountToday} payments →`;
+      }).catch(showLoadError);
+
+      apiFetch('/api/khata/collections').then(rows => {
+        const chart = document.getElementById('collections-chart');
+        const maximum = Math.max(1, ...rows.map(row => row.amount));
+        const date = new Date();
+        for (let offset = 6; offset >= 0; offset--) {
+          const day = new Date(date.getTime() - offset * 86400000).toLocaleDateString('en-CA', { timeZone: 'Asia/Karachi' });
+          const amount = rows.find(row => row.day === day)?.amount || 0;
+          const group = document.createElement('div');
+          group.className = 'chart-bar-group';
+          const bar = document.createElement('div');
+          bar.className = 'chart-bar';
+          bar.style.height = Math.max(1, amount / maximum * 100) + '%';
+          bar.title = day + ' · ' + formatMoney(amount);
+          const label = document.createElement('span');
+          label.className = 'text-xs text-muted';
+          label.textContent = day.slice(5);
+          group.append(bar, label);
+          chart.append(group);
+        }
+      }).catch(showLoadError);
 
       // Bell notification click
       document.getElementById('btn-bell').addEventListener('click', () => {
@@ -299,16 +306,19 @@
       const demoBtn = document.getElementById('btn-demo-restricted-action');
       if (demoBtn) {
         demoBtn.addEventListener('click', () => {
-          approveShop('SHP-104');
+          approveShop(4);
         });
       }
 
       // Render Dashboard Audit List SAFELY with DOM manipulation
       const auditList = document.getElementById('audit-list');
-      auditList.innerHTML = '';
-      const auditData = DS_DATA.getAudit().slice(0, 4);
+      auditList.replaceChildren();
+      const auditData = await apiFetch('/api/khata/activity').catch(error => {
+        showLoadError(error);
+        return [];
+      });
 
-      auditData.forEach(item => {
+      auditData.slice(0, 4).forEach(item => {
         const row = document.createElement('div');
         row.style.cssText = 'padding: 10px 12px; background: var(--surface-2); border-radius: var(--radius-sm);';
         row.className = 'flex justify-between items-center text-sm';
@@ -316,18 +326,18 @@
         const left = document.createElement('div');
         const text = document.createElement('div');
         text.className = 'font-medium';
-        text.textContent = item.text;
+        text.textContent = item.action.replaceAll('_', ' ') + ' · ' + item.target;
 
         const time = document.createElement('div');
         time.className = 'text-xs text-muted';
-        time.textContent = item.time;
+        time.textContent = new Date(item.time).toLocaleString('en-PK');
 
         left.appendChild(text);
         left.appendChild(time);
 
         const badge = document.createElement('span');
         badge.className = 'badge badge--role';
-        badge.textContent = item.actor;
+        badge.textContent = 'Shop Owner';
 
         row.appendChild(left);
         row.appendChild(badge);
