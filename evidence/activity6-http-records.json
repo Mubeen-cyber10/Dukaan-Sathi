@@ -1,0 +1,2605 @@
+{
+  "scope": "Recorded HTTP requests to the actual Dukaan Saathi Express application; disposable SQLite database.",
+  "capturedAt": "2026-11-27T13:12:17.894Z",
+  "records": [
+    {
+      "at": "2026-11-27T13:00:29.029Z",
+      "label": "Owner login",
+      "request": {
+        "method": "POST",
+        "path": "/api/auth/login",
+        "authorization": "none",
+        "body": {
+          "email": "shopowner@dukaansaathi.pk",
+          "password": "[redacted]"
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "token": "[redacted]",
+          "user": {
+            "id": 2,
+            "name": "Hamza Ali",
+            "role": "owner",
+            "shopId": 1
+          }
+        }
+      }
+    },
+    {
+      "at": "2026-11-27T13:00:29.974Z",
+      "label": "Admin login",
+      "request": {
+        "method": "POST",
+        "path": "/api/auth/login",
+        "authorization": "none",
+        "body": {
+          "email": "admin@dukaansaathi.pk",
+          "password": "[redacted]"
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "token": "[redacted]",
+          "user": {
+            "id": 1,
+            "name": "Sara Khan",
+            "role": "admin",
+            "shopId": null
+          }
+        }
+      }
+    },
+    {
+      "at": "2026-11-27T13:00:30.873Z",
+      "label": "Second owner login",
+      "request": {
+        "method": "POST",
+        "path": "/api/auth/login",
+        "authorization": "none",
+        "body": {
+          "email": "bilal@dukaansaathi.pk",
+          "password": "[redacted]"
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "token": "[redacted]",
+          "user": {
+            "id": 3,
+            "name": "Bilal Ahmed",
+            "role": "owner",
+            "shopId": 2
+          }
+        }
+      }
+    },
+    {
+      "at": "2026-11-27T13:00:30.886Z",
+      "label": "Valid JWT",
+      "request": {
+        "method": "GET",
+        "path": "/api/auth/me",
+        "authorization": "Bearer [redacted]",
+        "body": null
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "id": 2,
+          "name": "Hamza Ali",
+          "role": "owner",
+          "shopId": 1
+        }
+      }
+    },
+    {
+      "at": "2026-11-27T13:00:30.894Z",
+      "label": "Missing JWT",
+      "request": {
+        "method": "GET",
+        "path": "/api/auth/me",
+        "authorization": "none",
+        "body": null
+      },
+      "response": {
+        "status": 401,
+        "body": {
+          "error": {
+            "code": "UNAUTHORIZED",
+            "message": "Authentication required"
+          }
+        }
+      }
+    },
+    {
+      "at": "2026-11-27T13:00:30.903Z",
+      "label": "Invalid JWT",
+      "request": {
+        "method": "GET",
+        "path": "/api/auth/me",
+        "authorization": "Bearer [redacted]",
+        "body": null
+      },
+      "response": {
+        "status": 401,
+        "body": {
+          "error": {
+            "code": "UNAUTHORIZED",
+            "message": "Authentication required"
+          }
+        }
+      }
+    },
+    {
+      "at": "2026-11-27T13:00:30.911Z",
+      "label": "Modified JWT",
+      "request": {
+        "method": "GET",
+        "path": "/api/auth/me",
+        "authorization": "Bearer [redacted]",
+        "body": null
+      },
+      "response": {
+        "status": 401,
+        "body": {
+          "error": {
+            "code": "UNAUTHORIZED",
+            "message": "Authentication required"
+          }
+        }
+      }
+    },
+    {
+      "at": "2026-11-27T13:00:31.808Z",
+      "label": "Wrong password",
+      "request": {
+        "method": "POST",
+        "path": "/api/auth/login",
+        "authorization": "none",
+        "body": {
+          "email": "shopowner@dukaansaathi.pk",
+          "password": "[redacted]"
+        }
+      },
+      "response": {
+        "status": 401,
+        "body": {
+          "error": {
+            "code": "INVALID_CREDENTIALS",
+            "message": "Invalid credentials"
+          }
+        }
+      }
+    },
+    {
+      "at": "2026-11-27T13:00:31.818Z",
+      "label": "Read active shop",
+      "request": {
+        "method": "GET",
+        "path": "/api/shops/mine",
+        "authorization": "Bearer [redacted]",
+        "body": null
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "id": 1,
+          "name": "Bismillah General Store",
+          "category": "General Store",
+          "city": "Multan",
+          "address": "Shop 1, Main Bazaar",
+          "description": "Local shop serving Multan.",
+          "status": "Active",
+          "reject_reason": null,
+          "created_at": "2026-11-27T13:00:18.613Z"
+        }
+      }
+    },
+    {
+      "at": "2026-11-27T13:00:31.840Z",
+      "label": "Owner denied approval",
+      "request": {
+        "method": "PATCH",
+        "path": "/api/admin/shops/1/status",
+        "authorization": "Bearer [redacted]",
+        "body": {
+          "status": "Suspended"
+        }
+      },
+      "response": {
+        "status": 403,
+        "body": {
+          "error": {
+            "code": "FORBIDDEN",
+            "message": "Access denied"
+          }
+        }
+      }
+    },
+    {
+      "at": "2026-11-27T13:00:31.850Z",
+      "label": "Denied approval unchanged",
+      "request": {
+        "method": "GET",
+        "path": "/api/shops/mine",
+        "authorization": "Bearer [redacted]",
+        "body": null
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "id": 1,
+          "name": "Bismillah General Store",
+          "category": "General Store",
+          "city": "Multan",
+          "address": "Shop 1, Main Bazaar",
+          "description": "Local shop serving Multan.",
+          "status": "Active",
+          "reject_reason": null,
+          "created_at": "2026-11-27T13:00:18.613Z"
+        }
+      }
+    },
+    {
+      "at": "2026-11-27T13:00:31.868Z",
+      "label": "Admin denied Khata",
+      "request": {
+        "method": "GET",
+        "path": "/api/khata/customers",
+        "authorization": "Bearer [redacted]",
+        "body": null
+      },
+      "response": {
+        "status": 403,
+        "body": {
+          "error": {
+            "code": "FORBIDDEN",
+            "message": "Access denied"
+          }
+        }
+      }
+    },
+    {
+      "at": "2026-11-27T13:00:31.880Z",
+      "label": "Read second shop customers",
+      "request": {
+        "method": "GET",
+        "path": "/api/khata/customers",
+        "authorization": "Bearer [redacted]",
+        "body": null
+      },
+      "response": {
+        "status": 200,
+        "body": [
+          {
+            "id": 9,
+            "name": "Amna Sheikh",
+            "phone": "0300-***-**45",
+            "createdAt": "2026-11-27T13:00:18.905Z",
+            "balance": 730,
+            "lastActivity": "2026-11-26T13:00:18.905Z"
+          },
+          {
+            "id": 10,
+            "name": "Haris Riaz",
+            "phone": "0300-***-**46",
+            "createdAt": "2026-11-27T13:00:18.905Z",
+            "balance": 1825,
+            "lastActivity": "2026-11-26T13:00:18.905Z"
+          },
+          {
+            "id": 11,
+            "name": "Mariam Abbas",
+            "phone": "0300-***-**47",
+            "createdAt": "2026-11-27T13:00:18.905Z",
+            "balance": 3270,
+            "lastActivity": "2026-11-26T13:00:18.905Z"
+          },
+          {
+            "id": 12,
+            "name": "Sami Ullah",
+            "phone": "0300-***-**48",
+            "createdAt": "2026-11-27T13:00:18.905Z",
+            "balance": 1540,
+            "lastActivity": "2026-11-26T13:00:18.906Z"
+          }
+        ]
+      }
+    },
+    {
+      "at": "2026-11-27T13:00:31.891Z",
+      "label": "Cross-shop record denied",
+      "request": {
+        "method": "GET",
+        "path": "/api/khata/customers/9/entries",
+        "authorization": "Bearer [redacted]",
+        "body": null
+      },
+      "response": {
+        "status": 404,
+        "body": {
+          "error": {
+            "code": "NOT_FOUND",
+            "message": "Resource not found"
+          }
+        }
+      }
+    },
+    {
+      "at": "2026-11-27T13:00:31.900Z",
+      "label": "Read owner customers",
+      "request": {
+        "method": "GET",
+        "path": "/api/khata/customers",
+        "authorization": "Bearer [redacted]",
+        "body": null
+      },
+      "response": {
+        "status": 200,
+        "body": [
+          {
+            "id": 1,
+            "name": "Ahmed Raza",
+            "phone": "0300-***-**45",
+            "createdAt": "2026-11-27T13:00:18.614Z",
+            "balance": 730,
+            "lastActivity": "2026-11-26T13:00:18.614Z"
+          },
+          {
+            "id": 2,
+            "name": "Ayesha Malik",
+            "phone": "0300-***-**46",
+            "createdAt": "2026-11-27T13:00:18.614Z",
+            "balance": 1825,
+            "lastActivity": "2026-11-26T13:00:18.615Z"
+          },
+          {
+            "id": 3,
+            "name": "Usman Khan",
+            "phone": "0300-***-**47",
+            "createdAt": "2026-11-27T13:00:18.616Z",
+            "balance": 3270,
+            "lastActivity": "2026-11-26T13:00:18.616Z"
+          },
+          {
+            "id": 4,
+            "name": "Zainab Bibi",
+            "phone": "0300-***-**48",
+            "createdAt": "2026-11-27T13:00:18.616Z",
+            "balance": 1540,
+            "lastActivity": "2026-11-26T13:00:18.616Z"
+          },
+          {
+            "id": 5,
+            "name": "Bilal Tariq",
+            "phone": "0300-***-**49",
+            "createdAt": "2026-11-27T13:00:18.617Z",
+            "balance": 3040,
+            "lastActivity": "2026-11-26T13:00:18.617Z"
+          },
+          {
+            "id": 6,
+            "name": "Sadia Noor",
+            "phone": "0300-***-**50",
+            "createdAt": "2026-11-27T13:00:18.617Z",
+            "balance": 4890,
+            "lastActivity": "2026-11-26T13:00:18.617Z"
+          },
+          {
+            "id": 7,
+            "name": "Nadeem Iqbal",
+            "phone": "0300-***-**51",
+            "createdAt": "2026-11-27T13:00:18.617Z",
+            "balance": 2350,
+            "lastActivity": "2026-11-26T13:00:18.617Z"
+          },
+          {
+            "id": 8,
+            "name": "Hassan Ali",
+            "phone": "0300-***-**52",
+            "createdAt": "2026-11-27T13:00:18.617Z",
+            "balance": 4255,
+            "lastActivity": "2026-11-26T13:00:18.617Z"
+          }
+        ]
+      }
+    },
+    {
+      "at": "2026-11-27T13:00:31.910Z",
+      "label": "Invalid amount rejected",
+      "request": {
+        "method": "POST",
+        "path": "/api/khata/entries",
+        "authorization": "Bearer [redacted]",
+        "body": {
+          "customerId": 1,
+          "type": "credit",
+          "amount": -5,
+          "note": ""
+        }
+      },
+      "response": {
+        "status": 400,
+        "body": {
+          "error": {
+            "code": "VALIDATION_ERROR",
+            "message": "Check the highlighted fields",
+            "fields": {
+              "amount": "Enter a whole number from 1 to 500000"
+            }
+          }
+        }
+      }
+    },
+    {
+      "at": "2026-11-27T13:00:32.765Z",
+      "label": "SQL injection rejected",
+      "request": {
+        "method": "POST",
+        "path": "/api/auth/login",
+        "authorization": "none",
+        "body": {
+          "email": "' OR 1=1 --",
+          "password": "[redacted]"
+        }
+      },
+      "response": {
+        "status": 401,
+        "body": {
+          "error": {
+            "code": "INVALID_CREDENTIALS",
+            "message": "Invalid credentials"
+          }
+        }
+      }
+    },
+    {
+      "at": "2026-11-27T13:00:32.801Z",
+      "label": "Logout",
+      "request": {
+        "method": "POST",
+        "path": "/api/auth/logout",
+        "authorization": "Bearer [redacted]",
+        "body": {}
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "message": "Signed out"
+        }
+      }
+    },
+    {
+      "at": "2026-11-27T13:00:32.808Z",
+      "label": "Logout revokes JWT",
+      "request": {
+        "method": "GET",
+        "path": "/api/auth/me",
+        "authorization": "Bearer [redacted]",
+        "body": null
+      },
+      "response": {
+        "status": 401,
+        "body": {
+          "error": {
+            "code": "UNAUTHORIZED",
+            "message": "Authentication required"
+          }
+        }
+      }
+    },
+    {
+      "at": "2026-11-27T13:02:22.523Z",
+      "label": "Browser request",
+      "request": {
+        "method": "POST",
+        "path": "/api/shops/register",
+        "authorization": "none",
+        "body": {
+          "ownerName": "Activity Six Owner",
+          "email": "activity6-browser@example.test",
+          "mobile": "0300-1234567",
+          "shopName": "Activity 6 Browser Store",
+          "category": "Grocery & Kiryana",
+          "city": "Multan",
+          "address": "6 Test Bazaar, Multan",
+          "description": "",
+          "password": "[redacted]"
+        }
+      },
+      "response": {
+        "status": 201,
+        "body": {
+          "shopId": 9,
+          "status": "Pending"
+        }
+      }
+    },
+    {
+      "at": "2026-11-27T13:03:14.221Z",
+      "label": "Browser request",
+      "request": {
+        "method": "POST",
+        "path": "/api/auth/login",
+        "authorization": "none",
+        "body": {
+          "email": "admin@dukaansaathi.pk",
+          "password": "[redacted]"
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "token": "[redacted]",
+          "user": {
+            "id": 1,
+            "name": "Sara Khan",
+            "role": "admin",
+            "shopId": null
+          }
+        }
+      }
+    },
+    {
+      "at": "2026-11-27T13:03:14.291Z",
+      "label": "Browser request",
+      "request": {
+        "method": "GET",
+        "path": "/api/auth/me",
+        "authorization": "Bearer [redacted]",
+        "body": null
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "id": 1,
+          "name": "Sara Khan",
+          "role": "admin",
+          "shopId": null
+        }
+      }
+    },
+    {
+      "at": "2026-11-27T13:03:14.349Z",
+      "label": "Browser request",
+      "request": {
+        "method": "GET",
+        "path": "/api/admin/summary",
+        "authorization": "Bearer [redacted]",
+        "body": null
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "shops": 9,
+          "pending": 3,
+          "activeSubscriptions": 4,
+          "openDisputes": 0,
+          "monthlySignups": [
+            {
+              "month": "2026-11",
+              "total": 9
+            }
+          ]
+        }
+      }
+    },
+    {
+      "at": "2026-11-27T13:03:14.356Z",
+      "label": "Browser request",
+      "request": {
+        "method": "GET",
+        "path": "/api/admin/shops",
+        "authorization": "Bearer [redacted]",
+        "body": null
+      },
+      "response": {
+        "status": 200,
+        "body": [
+          {
+            "id": 9,
+            "name": "Activity 6 Browser Store",
+            "category": "Grocery & Kiryana",
+            "city": "Multan",
+            "address": "6 Test Bazaar, Multan",
+            "description": "",
+            "status": "Pending",
+            "reject_reason": null,
+            "created_at": "2026-11-27T13:02:22.513Z",
+            "owner_name": "Activity Six Owner",
+            "owner_phone": "0300-***-**67"
+          },
+          {
+            "id": 8,
+            "name": "Chenab Market",
+            "category": "General Store",
+            "city": "Faisalabad",
+            "address": "Shop 8, Main Bazaar",
+            "description": "Local shop serving Faisalabad.",
+            "status": "Pending",
+            "reject_reason": null,
+            "created_at": "2026-11-27T13:00:20.591Z",
+            "owner_name": "Tariq Noor",
+            "owner_phone": "0300-***-**67"
+          },
+          {
+            "id": 7,
+            "name": "City Pharmacy",
+            "category": "Pharmacy",
+            "city": "Islamabad",
+            "address": "Shop 7, Main Bazaar",
+            "description": "Local shop serving Islamabad.",
+            "status": "Suspended",
+            "reject_reason": null,
+            "created_at": "2026-11-27T13:00:20.307Z",
+            "owner_name": "Hina Aziz",
+            "owner_phone": "0300-***-**66"
+          },
+          {
+            "id": 6,
+            "name": "Pindi Hardware",
+            "category": "Hardware",
+            "city": "Rawalpindi",
+            "address": "Shop 6, Main Bazaar",
+            "description": "Local shop serving Rawalpindi.",
+            "status": "Rejected",
+            "reject_reason": "Application incomplete.",
+            "created_at": "2026-11-27T13:00:20.014Z",
+            "owner_name": "Omar Khan",
+            "owner_phone": "0300-***-**65"
+          },
+          {
+            "id": 5,
+            "name": "Mehran Bakery",
+            "category": "Food & Bakery",
+            "city": "Karachi",
+            "address": "Shop 5, Main Bazaar",
+            "description": "Local shop serving Karachi.",
+            "status": "Active",
+            "reject_reason": null,
+            "created_at": "2026-11-27T13:00:19.750Z",
+            "owner_name": "Fatima Shah",
+            "owner_phone": "0300-***-**64"
+          },
+          {
+            "id": 4,
+            "name": "Iqbal Electronics",
+            "category": "Electronics",
+            "city": "Karachi",
+            "address": "Shop 4, Main Bazaar",
+            "description": "Local shop serving Karachi.",
+            "status": "Pending",
+            "reject_reason": null,
+            "created_at": "2026-11-27T13:00:19.471Z",
+            "owner_name": "Ali Tariq",
+            "owner_phone": "0300-***-**63"
+          },
+          {
+            "id": 3,
+            "name": "Safa Textiles",
+            "category": "Clothing",
+            "city": "Lahore",
+            "address": "Shop 3, Main Bazaar",
+            "description": "Local shop serving Lahore.",
+            "status": "Active",
+            "reject_reason": null,
+            "created_at": "2026-11-27T13:00:19.199Z",
+            "owner_name": "Farah Noor",
+            "owner_phone": "0300-***-**62"
+          },
+          {
+            "id": 2,
+            "name": "Al-Madina Mart",
+            "category": "General Store",
+            "city": "Lahore",
+            "address": "Shop 2, Main Bazaar",
+            "description": "Local shop serving Lahore.",
+            "status": "Active",
+            "reject_reason": null,
+            "created_at": "2026-11-27T13:00:18.905Z",
+            "owner_name": "Bilal Ahmed",
+            "owner_phone": "0300-***-**61"
+          },
+          {
+            "id": 1,
+            "name": "Bismillah General Store",
+            "category": "General Store",
+            "city": "Multan",
+            "address": "Shop 1, Main Bazaar",
+            "description": "Local shop serving Multan.",
+            "status": "Active",
+            "reject_reason": null,
+            "created_at": "2026-11-27T13:00:18.613Z",
+            "owner_name": "Hamza Ali",
+            "owner_phone": "0300-***-**60"
+          }
+        ]
+      }
+    },
+    {
+      "at": "2026-11-27T13:03:14.366Z",
+      "label": "Browser request",
+      "request": {
+        "method": "GET",
+        "path": "/api/admin/audit",
+        "authorization": "Bearer [redacted]",
+        "body": null
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "entries": [
+            {
+              "id": 1,
+              "timestamp": "2026-11-27T13:00:18.336Z",
+              "actor": "System",
+              "role": "system",
+              "action": "SEED_USER",
+              "details": "user:1",
+              "prevHash": "0000000000000000000000000000000000000000000000000000000000000000",
+              "hash": "b330a053162403031be8ca3132fe1fb8edfb5d43dcea99b4044ec5031b80f804"
+            },
+            {
+              "id": 2,
+              "timestamp": "2026-11-27T13:00:18.613Z",
+              "actor": "System",
+              "role": "system",
+              "action": "SEED_SHOP",
+              "details": "shop:1",
+              "prevHash": "b330a053162403031be8ca3132fe1fb8edfb5d43dcea99b4044ec5031b80f804",
+              "hash": "3df9e33410f8800d139bfda36a98767e372be8e02602f5fd6d8f2a244c3b510f"
+            },
+            {
+              "id": 3,
+              "timestamp": "2026-11-27T13:00:18.613Z",
+              "actor": "User #2",
+              "role": "owner",
+              "action": "CUSTOMER_CREATED",
+              "details": "Private shop activity",
+              "prevHash": "3df9e33410f8800d139bfda36a98767e372be8e02602f5fd6d8f2a244c3b510f",
+              "hash": "f55b94995042238db647a65a3cd95446dd35db7e8d1a07c026119de3f2735c6a"
+            },
+            {
+              "id": 4,
+              "timestamp": "2026-11-27T13:00:18.614Z",
+              "actor": "User #2",
+              "role": "owner",
+              "action": "KHATA_ENTRY_CREATED",
+              "details": "Private shop activity",
+              "prevHash": "f55b94995042238db647a65a3cd95446dd35db7e8d1a07c026119de3f2735c6a",
+              "hash": "e4210d031e311d1e6ccd34cd0a3a6d77dc729b9f5bfcfe102940d738a08b6748"
+            },
+            {
+              "id": 5,
+              "timestamp": "2026-11-27T13:00:18.614Z",
+              "actor": "User #2",
+              "role": "owner",
+              "action": "KHATA_ENTRY_CREATED",
+              "details": "Private shop activity",
+              "prevHash": "e4210d031e311d1e6ccd34cd0a3a6d77dc729b9f5bfcfe102940d738a08b6748",
+              "hash": "dc95fc681a475448e29f17a2f6ec4e61f78ff13d03138f5d11f07d07175ad3fe"
+            },
+            {
+              "id": 6,
+              "timestamp": "2026-11-27T13:00:18.614Z",
+              "actor": "User #2",
+              "role": "owner",
+              "action": "KHATA_ENTRY_CREATED",
+              "details": "Private shop activity",
+              "prevHash": "dc95fc681a475448e29f17a2f6ec4e61f78ff13d03138f5d11f07d07175ad3fe",
+              "hash": "436c617e7211bd6e05cfb5e63dafbf68d1b5dc991fbc33e7b864cc8cb515d1b6"
+            },
+            {
+              "id": 7,
+              "timestamp": "2026-11-27T13:00:18.614Z",
+              "actor": "User #2",
+              "role": "owner",
+              "action": "CUSTOMER_CREATED",
+              "details": "Private shop activity",
+              "prevHash": "436c617e7211bd6e05cfb5e63dafbf68d1b5dc991fbc33e7b864cc8cb515d1b6",
+              "hash": "e260704aa3b8341522697cc7f30602d08cc09e1c6bfcbee753a68c46185ab0b3"
+            },
+            {
+              "id": 8,
+              "timestamp": "2026-11-27T13:00:18.614Z",
+              "actor": "User #2",
+              "role": "owner",
+              "action": "KHATA_ENTRY_CREATED",
+              "details": "Private shop activity",
+              "prevHash": "e260704aa3b8341522697cc7f30602d08cc09e1c6bfcbee753a68c46185ab0b3",
+              "hash": "830c953a29138435a769b8d4c63ec2fd98f6dcea67e5b22b25ffd82d4b40d1f7"
+            },
+            {
+              "id": 9,
+              "timestamp": "2026-11-27T13:00:18.614Z",
+              "actor": "User #2",
+              "role": "owner",
+              "action": "KHATA_ENTRY_CREATED",
+              "details": "Private shop activity",
+              "prevHash": "830c953a29138435a769b8d4c63ec2fd98f6dcea67e5b22b25ffd82d4b40d1f7",
+              "hash": "e821072870768056655b61a1579c8169dbba86a3dde391d6fd375baf44ca424b"
+            },
+            {
+              "id": 10,
+              "timestamp": "2026-11-27T13:00:18.615Z",
+              "actor": "User #2",
+              "role": "owner",
+              "action": "KHATA_ENTRY_CREATED",
+              "details": "Private shop activity",
+              "prevHash": "e821072870768056655b61a1579c8169dbba86a3dde391d6fd375baf44ca424b",
+              "hash": "f36535cadca0f7db71a56d556e8d02548fe1284233e0e374e4c676ad368c49c8"
+            },
+            {
+              "id": 11,
+              "timestamp": "2026-11-27T13:00:18.615Z",
+              "actor": "User #2",
+              "role": "owner",
+              "action": "KHATA_ENTRY_CREATED",
+              "details": "Private shop activity",
+              "prevHash": "f36535cadca0f7db71a56d556e8d02548fe1284233e0e374e4c676ad368c49c8",
+              "hash": "08d8c28ae62fa7b56a5a42755870d7487f1bff4339303bfc3275475fb34e034c"
+            },
+            {
+              "id": 12,
+              "timestamp": "2026-11-27T13:00:18.615Z",
+              "actor": "User #2",
+              "role": "owner",
+              "action": "CUSTOMER_CREATED",
+              "details": "Private shop activity",
+              "prevHash": "08d8c28ae62fa7b56a5a42755870d7487f1bff4339303bfc3275475fb34e034c",
+              "hash": "38667975e9ce4c7753393598abd48d3ebf3d4c724eda45d1d76bf426b72662b6"
+            },
+            {
+              "id": 13,
+              "timestamp": "2026-11-27T13:00:18.615Z",
+              "actor": "User #2",
+              "role": "owner",
+              "action": "KHATA_ENTRY_CREATED",
+              "details": "Private shop activity",
+              "prevHash": "38667975e9ce4c7753393598abd48d3ebf3d4c724eda45d1d76bf426b72662b6",
+              "hash": "f9c695da798881c719392402dab158eefca4b93ba77ddfe18465600b63fa06ac"
+            },
+            {
+              "id": 14,
+              "timestamp": "2026-11-27T13:00:18.616Z",
+              "actor": "User #2",
+              "role": "owner",
+              "action": "KHATA_ENTRY_CREATED",
+              "details": "Private shop activity",
+              "prevHash": "f9c695da798881c719392402dab158eefca4b93ba77ddfe18465600b63fa06ac",
+              "hash": "e0cc8c04df2302cc920812886f54dab03b5f214d2eef38815bee72decf7b75ca"
+            },
+            {
+              "id": 15,
+              "timestamp": "2026-11-27T13:00:18.616Z",
+              "actor": "User #2",
+              "role": "owner",
+              "action": "KHATA_ENTRY_CREATED",
+              "details": "Private shop activity",
+              "prevHash": "e0cc8c04df2302cc920812886f54dab03b5f214d2eef38815bee72decf7b75ca",
+              "hash": "602c51005b0730d9be7132c627b3c4ca1c4574ac387962a5318c58d058b8a405"
+            },
+            {
+              "id": 16,
+              "timestamp": "2026-11-27T13:00:18.616Z",
+              "actor": "User #2",
+              "role": "owner",
+              "action": "KHATA_ENTRY_CREATED",
+              "details": "Private shop activity",
+              "prevHash": "602c51005b0730d9be7132c627b3c4ca1c4574ac387962a5318c58d058b8a405",
+              "hash": "c6c441a70ba0387b8be17077f38072296ce4a1cfd6d24eec2781b88620479515"
+            },
+            {
+              "id": 17,
+              "timestamp": "2026-11-27T13:00:18.616Z",
+              "actor": "User #2",
+              "role": "owner",
+              "action": "KHATA_ENTRY_CREATED",
+              "details": "Private shop activity",
+              "prevHash": "c6c441a70ba0387b8be17077f38072296ce4a1cfd6d24eec2781b88620479515",
+              "hash": "5efc36e45c04b3b91c87082faee8e2f41cadf76b80dff078c8175e7485ea2e06"
+            },
+            {
+              "id": 18,
+              "timestamp": "2026-11-27T13:00:18.616Z",
+              "actor": "User #2",
+              "role": "owner",
+              "action": "CUSTOMER_CREATED",
+              "details": "Private shop activity",
+              "prevHash": "5efc36e45c04b3b91c87082faee8e2f41cadf76b80dff078c8175e7485ea2e06",
+              "hash": "a976b376601de0d7c40a8e67f28dd631d6ea0b73fd2c7ba9cab872fe3f6160b7"
+            },
+            {
+              "id": 19,
+              "timestamp": "2026-11-27T13:00:18.616Z",
+              "actor": "User #2",
+              "role": "owner",
+              "action": "KHATA_ENTRY_CREATED",
+              "details": "Private shop activity",
+              "prevHash": "a976b376601de0d7c40a8e67f28dd631d6ea0b73fd2c7ba9cab872fe3f6160b7",
+              "hash": "3bf3f8c88b99e014b346aa816bd355f79e6b2bb92ac29285cba526d20f46bdbb"
+            },
+            {
+              "id": 20,
+              "timestamp": "2026-11-27T13:00:18.616Z",
+              "actor": "User #2",
+              "role": "owner",
+              "action": "KHATA_ENTRY_CREATED",
+              "details": "Private shop activity",
+              "prevHash": "3bf3f8c88b99e014b346aa816bd355f79e6b2bb92ac29285cba526d20f46bdbb",
+              "hash": "c232c5f1d8596a919aceec10acd4f0a94aaf31fa4be162fa159ab684b891b389"
+            },
+            {
+              "id": 21,
+              "timestamp": "2026-11-27T13:00:18.616Z",
+              "actor": "User #2",
+              "role": "owner",
+              "action": "KHATA_ENTRY_CREATED",
+              "details": "Private shop activity",
+              "prevHash": "c232c5f1d8596a919aceec10acd4f0a94aaf31fa4be162fa159ab684b891b389",
+              "hash": "f0bda6244de2d2c554c2a04b8a16f6d70587d92b17530c2d7552b2a4e31b1c00"
+            },
+            {
+              "id": 22,
+              "timestamp": "2026-11-27T13:00:18.617Z",
+              "actor": "User #2",
+              "role": "owner",
+              "action": "CUSTOMER_CREATED",
+              "details": "Private shop activity",
+              "prevHash": "f0bda6244de2d2c554c2a04b8a16f6d70587d92b17530c2d7552b2a4e31b1c00",
+              "hash": "8977a233c23a8ca4f271d46383de5b8b068fd44e905ef52c6e2a8b9e279f7a2c"
+            },
+            {
+              "id": 23,
+              "timestamp": "2026-11-27T13:00:18.617Z",
+              "actor": "User #2",
+              "role": "owner",
+              "action": "KHATA_ENTRY_CREATED",
+              "details": "Private shop activity",
+              "prevHash": "8977a233c23a8ca4f271d46383de5b8b068fd44e905ef52c6e2a8b9e279f7a2c",
+              "hash": "a0b688ffb8a4b6d953cd3d3c765a9af546e6af2199268ccc68b3e629b161fedc"
+            },
+            {
+              "id": 24,
+              "timestamp": "2026-11-27T13:00:18.617Z",
+              "actor": "User #2",
+              "role": "owner",
+              "action": "KHATA_ENTRY_CREATED",
+              "details": "Private shop activity",
+              "prevHash": "a0b688ffb8a4b6d953cd3d3c765a9af546e6af2199268ccc68b3e629b161fedc",
+              "hash": "f462902258c7931e976ce398f135b43f2270227bb9f38ea017589d3ebe434072"
+            },
+            {
+              "id": 25,
+              "timestamp": "2026-11-27T13:00:18.617Z",
+              "actor": "User #2",
+              "role": "owner",
+              "action": "KHATA_ENTRY_CREATED",
+              "details": "Private shop activity",
+              "prevHash": "f462902258c7931e976ce398f135b43f2270227bb9f38ea017589d3ebe434072",
+              "hash": "fe0eecedf39eda35174c9086d677ed8dd6c9c599be4131351b00ea0900bc64f2"
+            },
+            {
+              "id": 26,
+              "timestamp": "2026-11-27T13:00:18.617Z",
+              "actor": "User #2",
+              "role": "owner",
+              "action": "KHATA_ENTRY_CREATED",
+              "details": "Private shop activity",
+              "prevHash": "fe0eecedf39eda35174c9086d677ed8dd6c9c599be4131351b00ea0900bc64f2",
+              "hash": "99882725cf5ddc957681969e7cd22952be09f2ecab9a122f78049b6e11d50b69"
+            },
+            {
+              "id": 27,
+              "timestamp": "2026-11-27T13:00:18.617Z",
+              "actor": "User #2",
+              "role": "owner",
+              "action": "CUSTOMER_CREATED",
+              "details": "Private shop activity",
+              "prevHash": "99882725cf5ddc957681969e7cd22952be09f2ecab9a122f78049b6e11d50b69",
+              "hash": "ee3d02b32beb83e6081528b81c7bef97508eb0667efb2313d8d39362124d4479"
+            },
+            {
+              "id": 28,
+              "timestamp": "2026-11-27T13:00:18.617Z",
+              "actor": "User #2",
+              "role": "owner",
+              "action": "KHATA_ENTRY_CREATED",
+              "details": "Private shop activity",
+              "prevHash": "ee3d02b32beb83e6081528b81c7bef97508eb0667efb2313d8d39362124d4479",
+              "hash": "216ea29240faa4207946198325385bdeaa7055adb8958d50a6fcf3ce51cadc65"
+            },
+            {
+              "id": 29,
+              "timestamp": "2026-11-27T13:00:18.617Z",
+              "actor": "User #2",
+              "role": "owner",
+              "action": "KHATA_ENTRY_CREATED",
+              "details": "Private shop activity",
+              "prevHash": "216ea29240faa4207946198325385bdeaa7055adb8958d50a6fcf3ce51cadc65",
+              "hash": "fcdb3ad36ebc36ad31871b245404068f9ca9a876cc8301c3f8b72b25ce7b257c"
+            },
+            {
+              "id": 30,
+              "timestamp": "2026-11-27T13:00:18.617Z",
+              "actor": "User #2",
+              "role": "owner",
+              "action": "KHATA_ENTRY_CREATED",
+              "details": "Private shop activity",
+              "prevHash": "fcdb3ad36ebc36ad31871b245404068f9ca9a876cc8301c3f8b72b25ce7b257c",
+              "hash": "b77208ff441d091609a4566ef4d8a690c862c5fed74c25d6a979d21e06b0197f"
+            },
+            {
+              "id": 31,
+              "timestamp": "2026-11-27T13:00:18.617Z",
+              "actor": "User #2",
+              "role": "owner",
+              "action": "KHATA_ENTRY_CREATED",
+              "details": "Private shop activity",
+              "prevHash": "b77208ff441d091609a4566ef4d8a690c862c5fed74c25d6a979d21e06b0197f",
+              "hash": "9b577a92ed9d803ed43420093e1f70c977220158d27d0e4690c700e5db8411bc"
+            },
+            {
+              "id": 32,
+              "timestamp": "2026-11-27T13:00:18.617Z",
+              "actor": "User #2",
+              "role": "owner",
+              "action": "KHATA_ENTRY_CREATED",
+              "details": "Private shop activity",
+              "prevHash": "9b577a92ed9d803ed43420093e1f70c977220158d27d0e4690c700e5db8411bc",
+              "hash": "f01e258d38b8d73645847706c47e9962ccdfab2c02ab819ca99f78c28840ca11"
+            },
+            {
+              "id": 33,
+              "timestamp": "2026-11-27T13:00:18.617Z",
+              "actor": "User #2",
+              "role": "owner",
+              "action": "CUSTOMER_CREATED",
+              "details": "Private shop activity",
+              "prevHash": "f01e258d38b8d73645847706c47e9962ccdfab2c02ab819ca99f78c28840ca11",
+              "hash": "e01f2fec6988819306a49232633d9ac5a279c2c91559f46f5481bf2b7b777064"
+            },
+            {
+              "id": 34,
+              "timestamp": "2026-11-27T13:00:18.617Z",
+              "actor": "User #2",
+              "role": "owner",
+              "action": "KHATA_ENTRY_CREATED",
+              "details": "Private shop activity",
+              "prevHash": "e01f2fec6988819306a49232633d9ac5a279c2c91559f46f5481bf2b7b777064",
+              "hash": "4d552a3c19d2ba591cd6e87dacc6ad5d0ba04f54f56227987ed6172d88a5b0f1"
+            },
+            {
+              "id": 35,
+              "timestamp": "2026-11-27T13:00:18.617Z",
+              "actor": "User #2",
+              "role": "owner",
+              "action": "KHATA_ENTRY_CREATED",
+              "details": "Private shop activity",
+              "prevHash": "4d552a3c19d2ba591cd6e87dacc6ad5d0ba04f54f56227987ed6172d88a5b0f1",
+              "hash": "3b162f819f0c4739d369bb3945c0e41d6f4108f2f509d37015db9f4fc73c5fe6"
+            },
+            {
+              "id": 36,
+              "timestamp": "2026-11-27T13:00:18.617Z",
+              "actor": "User #2",
+              "role": "owner",
+              "action": "KHATA_ENTRY_CREATED",
+              "details": "Private shop activity",
+              "prevHash": "3b162f819f0c4739d369bb3945c0e41d6f4108f2f509d37015db9f4fc73c5fe6",
+              "hash": "e8f23710d1b88dcb0a4ffc9abcbfbf2b8ef7bfbb89b77e112756946dc1ec87eb"
+            },
+            {
+              "id": 37,
+              "timestamp": "2026-11-27T13:00:18.617Z",
+              "actor": "User #2",
+              "role": "owner",
+              "action": "CUSTOMER_CREATED",
+              "details": "Private shop activity",
+              "prevHash": "e8f23710d1b88dcb0a4ffc9abcbfbf2b8ef7bfbb89b77e112756946dc1ec87eb",
+              "hash": "3d65d7cfbaaa385fa2466157b278875dfb841e943d38de992014b21ddf920c70"
+            },
+            {
+              "id": 38,
+              "timestamp": "2026-11-27T13:00:18.617Z",
+              "actor": "User #2",
+              "role": "owner",
+              "action": "KHATA_ENTRY_CREATED",
+              "details": "Private shop activity",
+              "prevHash": "3d65d7cfbaaa385fa2466157b278875dfb841e943d38de992014b21ddf920c70",
+              "hash": "8142aab69cb36e3b515d62b6a623c59469840aac90a01b44c7ec4526e5a119fd"
+            },
+            {
+              "id": 39,
+              "timestamp": "2026-11-27T13:00:18.617Z",
+              "actor": "User #2",
+              "role": "owner",
+              "action": "KHATA_ENTRY_CREATED",
+              "details": "Private shop activity",
+              "prevHash": "8142aab69cb36e3b515d62b6a623c59469840aac90a01b44c7ec4526e5a119fd",
+              "hash": "bdf4090fea3fd4951495894fe23db0aa768461f108c4357f04b1c272741ec4f2"
+            },
+            {
+              "id": 40,
+              "timestamp": "2026-11-27T13:00:18.617Z",
+              "actor": "User #2",
+              "role": "owner",
+              "action": "KHATA_ENTRY_CREATED",
+              "details": "Private shop activity",
+              "prevHash": "bdf4090fea3fd4951495894fe23db0aa768461f108c4357f04b1c272741ec4f2",
+              "hash": "974cd12c709db9ef4d458d179f13b697229cff6b182a3f41a1af0d47f9898c4f"
+            },
+            {
+              "id": 41,
+              "timestamp": "2026-11-27T13:00:18.617Z",
+              "actor": "User #2",
+              "role": "owner",
+              "action": "KHATA_ENTRY_CREATED",
+              "details": "Private shop activity",
+              "prevHash": "974cd12c709db9ef4d458d179f13b697229cff6b182a3f41a1af0d47f9898c4f",
+              "hash": "9dbc79e4c1b3c0a219a2a5837d59ea894ae0385a2faa5695786471bc5d14b7b7"
+            },
+            {
+              "id": 42,
+              "timestamp": "2026-11-27T13:00:18.905Z",
+              "actor": "System",
+              "role": "system",
+              "action": "SEED_SHOP",
+              "details": "shop:2",
+              "prevHash": "9dbc79e4c1b3c0a219a2a5837d59ea894ae0385a2faa5695786471bc5d14b7b7",
+              "hash": "e5437415b904331772c5e78b349696bb4f1a4e293ef2560824dd134ee866ca4d"
+            },
+            {
+              "id": 43,
+              "timestamp": "2026-11-27T13:00:18.905Z",
+              "actor": "User #3",
+              "role": "owner",
+              "action": "CUSTOMER_CREATED",
+              "details": "Private shop activity",
+              "prevHash": "e5437415b904331772c5e78b349696bb4f1a4e293ef2560824dd134ee866ca4d",
+              "hash": "38cdc80fca1320e265e1cae4cd1eb9ae374d097941cd65795aed43e17c2cd771"
+            },
+            {
+              "id": 44,
+              "timestamp": "2026-11-27T13:00:18.905Z",
+              "actor": "User #3",
+              "role": "owner",
+              "action": "KHATA_ENTRY_CREATED",
+              "details": "Private shop activity",
+              "prevHash": "38cdc80fca1320e265e1cae4cd1eb9ae374d097941cd65795aed43e17c2cd771",
+              "hash": "c77b2e6af2a7668f605e5583012f61797e15eafcfd96a1e70d957f7ffe2571b1"
+            },
+            {
+              "id": 45,
+              "timestamp": "2026-11-27T13:00:18.905Z",
+              "actor": "User #3",
+              "role": "owner",
+              "action": "KHATA_ENTRY_CREATED",
+              "details": "Private shop activity",
+              "prevHash": "c77b2e6af2a7668f605e5583012f61797e15eafcfd96a1e70d957f7ffe2571b1",
+              "hash": "b64536d9904ddca2e9e5d284300c13f3a9a8a05c2d1194ddc693a6c9aa6847cc"
+            },
+            {
+              "id": 46,
+              "timestamp": "2026-11-27T13:00:18.905Z",
+              "actor": "User #3",
+              "role": "owner",
+              "action": "KHATA_ENTRY_CREATED",
+              "details": "Private shop activity",
+              "prevHash": "b64536d9904ddca2e9e5d284300c13f3a9a8a05c2d1194ddc693a6c9aa6847cc",
+              "hash": "2c781f30ff4cc741f3bd5ccb789d9b26e7a83bfa68bf47f331afda7e0f1fb8ae"
+            },
+            {
+              "id": 47,
+              "timestamp": "2026-11-27T13:00:18.905Z",
+              "actor": "User #3",
+              "role": "owner",
+              "action": "CUSTOMER_CREATED",
+              "details": "Private shop activity",
+              "prevHash": "2c781f30ff4cc741f3bd5ccb789d9b26e7a83bfa68bf47f331afda7e0f1fb8ae",
+              "hash": "b5b387dd497c243986175f74b2e834f9088c1850b41959299ce0a017bf3c3b87"
+            },
+            {
+              "id": 48,
+              "timestamp": "2026-11-27T13:00:18.905Z",
+              "actor": "User #3",
+              "role": "owner",
+              "action": "KHATA_ENTRY_CREATED",
+              "details": "Private shop activity",
+              "prevHash": "b5b387dd497c243986175f74b2e834f9088c1850b41959299ce0a017bf3c3b87",
+              "hash": "1c459bc5a234d2860785e896b1e34739cd591c7a4cd2beaea0da51994a7363aa"
+            },
+            {
+              "id": 49,
+              "timestamp": "2026-11-27T13:00:18.905Z",
+              "actor": "User #3",
+              "role": "owner",
+              "action": "KHATA_ENTRY_CREATED",
+              "details": "Private shop activity",
+              "prevHash": "1c459bc5a234d2860785e896b1e34739cd591c7a4cd2beaea0da51994a7363aa",
+              "hash": "944b29ad91bdbf4b4402c1bd49249a618e143b984707ad6f29fb144b0d3de2d0"
+            },
+            {
+              "id": 50,
+              "timestamp": "2026-11-27T13:00:18.905Z",
+              "actor": "User #3",
+              "role": "owner",
+              "action": "KHATA_ENTRY_CREATED",
+              "details": "Private shop activity",
+              "prevHash": "944b29ad91bdbf4b4402c1bd49249a618e143b984707ad6f29fb144b0d3de2d0",
+              "hash": "c6bdd0193e50e11bf859924e9d75a58f80f5b6dc93cf247056720f1f3895d6b4"
+            },
+            {
+              "id": 51,
+              "timestamp": "2026-11-27T13:00:18.905Z",
+              "actor": "User #3",
+              "role": "owner",
+              "action": "KHATA_ENTRY_CREATED",
+              "details": "Private shop activity",
+              "prevHash": "c6bdd0193e50e11bf859924e9d75a58f80f5b6dc93cf247056720f1f3895d6b4",
+              "hash": "31c15016f21a5daa173584e19105115aed6fbde03b2e22de8aec8d9d7e37c8cb"
+            },
+            {
+              "id": 52,
+              "timestamp": "2026-11-27T13:00:18.905Z",
+              "actor": "User #3",
+              "role": "owner",
+              "action": "CUSTOMER_CREATED",
+              "details": "Private shop activity",
+              "prevHash": "31c15016f21a5daa173584e19105115aed6fbde03b2e22de8aec8d9d7e37c8cb",
+              "hash": "1379108817d18420962878b7f81188c03ab237e90eb97b9ea9d32461deebe02b"
+            },
+            {
+              "id": 53,
+              "timestamp": "2026-11-27T13:00:18.905Z",
+              "actor": "User #3",
+              "role": "owner",
+              "action": "KHATA_ENTRY_CREATED",
+              "details": "Private shop activity",
+              "prevHash": "1379108817d18420962878b7f81188c03ab237e90eb97b9ea9d32461deebe02b",
+              "hash": "38dde62aede65c4f3dc8f429efb2c3ee4ef2a27da3d8ae1447021862133ed177"
+            },
+            {
+              "id": 54,
+              "timestamp": "2026-11-27T13:00:18.905Z",
+              "actor": "User #3",
+              "role": "owner",
+              "action": "KHATA_ENTRY_CREATED",
+              "details": "Private shop activity",
+              "prevHash": "38dde62aede65c4f3dc8f429efb2c3ee4ef2a27da3d8ae1447021862133ed177",
+              "hash": "f5a65f94f2defef2eec529760d4df6e35148055450b569d492b9409f92edc5e1"
+            },
+            {
+              "id": 55,
+              "timestamp": "2026-11-27T13:00:18.905Z",
+              "actor": "User #3",
+              "role": "owner",
+              "action": "KHATA_ENTRY_CREATED",
+              "details": "Private shop activity",
+              "prevHash": "f5a65f94f2defef2eec529760d4df6e35148055450b569d492b9409f92edc5e1",
+              "hash": "5320c70f55ecd17a592eee1d650e9ec8ad7784a5000d173400d049fcb91aa45a"
+            },
+            {
+              "id": 56,
+              "timestamp": "2026-11-27T13:00:18.905Z",
+              "actor": "User #3",
+              "role": "owner",
+              "action": "KHATA_ENTRY_CREATED",
+              "details": "Private shop activity",
+              "prevHash": "5320c70f55ecd17a592eee1d650e9ec8ad7784a5000d173400d049fcb91aa45a",
+              "hash": "6d42f35ee42ab68e5f106087cef1d608948782ccf1964ee6c789fd2afaf95246"
+            },
+            {
+              "id": 57,
+              "timestamp": "2026-11-27T13:00:18.906Z",
+              "actor": "User #3",
+              "role": "owner",
+              "action": "KHATA_ENTRY_CREATED",
+              "details": "Private shop activity",
+              "prevHash": "6d42f35ee42ab68e5f106087cef1d608948782ccf1964ee6c789fd2afaf95246",
+              "hash": "a5cd2c3e0ff2d45df2413e0b016f18bf90208c95a6fa3ac579e698013aa7b1b1"
+            },
+            {
+              "id": 58,
+              "timestamp": "2026-11-27T13:00:18.906Z",
+              "actor": "User #3",
+              "role": "owner",
+              "action": "CUSTOMER_CREATED",
+              "details": "Private shop activity",
+              "prevHash": "a5cd2c3e0ff2d45df2413e0b016f18bf90208c95a6fa3ac579e698013aa7b1b1",
+              "hash": "e3872fe93fff175ade36e667d9f53621e497500560286502b9ff15fc33b598fb"
+            },
+            {
+              "id": 59,
+              "timestamp": "2026-11-27T13:00:18.906Z",
+              "actor": "User #3",
+              "role": "owner",
+              "action": "KHATA_ENTRY_CREATED",
+              "details": "Private shop activity",
+              "prevHash": "e3872fe93fff175ade36e667d9f53621e497500560286502b9ff15fc33b598fb",
+              "hash": "0da8f76d41cb0a9ee413dc373723e8ded8bde2bb8ddc63a80824a501c9b317ce"
+            },
+            {
+              "id": 60,
+              "timestamp": "2026-11-27T13:00:18.906Z",
+              "actor": "User #3",
+              "role": "owner",
+              "action": "KHATA_ENTRY_CREATED",
+              "details": "Private shop activity",
+              "prevHash": "0da8f76d41cb0a9ee413dc373723e8ded8bde2bb8ddc63a80824a501c9b317ce",
+              "hash": "37a2070889fb2a9f17a38964195a6ed25d395c49bdc44f3dde6860cbbba566d0"
+            },
+            {
+              "id": 61,
+              "timestamp": "2026-11-27T13:00:18.906Z",
+              "actor": "User #3",
+              "role": "owner",
+              "action": "KHATA_ENTRY_CREATED",
+              "details": "Private shop activity",
+              "prevHash": "37a2070889fb2a9f17a38964195a6ed25d395c49bdc44f3dde6860cbbba566d0",
+              "hash": "faf9e240e90c6ad612d09eab2c20640fd21283e0ed3a1d78caf9331052419770"
+            },
+            {
+              "id": 62,
+              "timestamp": "2026-11-27T13:00:19.199Z",
+              "actor": "System",
+              "role": "system",
+              "action": "SEED_SHOP",
+              "details": "shop:3",
+              "prevHash": "faf9e240e90c6ad612d09eab2c20640fd21283e0ed3a1d78caf9331052419770",
+              "hash": "748bd72fa940ef95854c96c07817e90e6e459d264184e42f2fe8ef79b0884812"
+            },
+            {
+              "id": 63,
+              "timestamp": "2026-11-27T13:00:19.471Z",
+              "actor": "System",
+              "role": "system",
+              "action": "SEED_SHOP",
+              "details": "shop:4",
+              "prevHash": "748bd72fa940ef95854c96c07817e90e6e459d264184e42f2fe8ef79b0884812",
+              "hash": "b1103b6c7ef0506c20813c58d5b760086e6fcae9bfe6bb7f595fbbcfa65a1b29"
+            },
+            {
+              "id": 64,
+              "timestamp": "2026-11-27T13:00:19.751Z",
+              "actor": "System",
+              "role": "system",
+              "action": "SEED_SHOP",
+              "details": "shop:5",
+              "prevHash": "b1103b6c7ef0506c20813c58d5b760086e6fcae9bfe6bb7f595fbbcfa65a1b29",
+              "hash": "07d4d389e40d9a443b85a3a4592e067ce16dd0858b82e0146dd26395ce88f7a9"
+            },
+            {
+              "id": 65,
+              "timestamp": "2026-11-27T13:00:20.014Z",
+              "actor": "System",
+              "role": "system",
+              "action": "SEED_SHOP",
+              "details": "shop:6",
+              "prevHash": "07d4d389e40d9a443b85a3a4592e067ce16dd0858b82e0146dd26395ce88f7a9",
+              "hash": "b9309bc522405d7519aae30d4f4f3094456629f8ffd39feac242709c902e35dd"
+            },
+            {
+              "id": 66,
+              "timestamp": "2026-11-27T13:00:20.307Z",
+              "actor": "System",
+              "role": "system",
+              "action": "SEED_SHOP",
+              "details": "shop:7",
+              "prevHash": "b9309bc522405d7519aae30d4f4f3094456629f8ffd39feac242709c902e35dd",
+              "hash": "85fa093fe7ddbfd74ec7774c2fbc08c2cb899a452ab5166fed7f531d095a5293"
+            },
+            {
+              "id": 67,
+              "timestamp": "2026-11-27T13:00:20.591Z",
+              "actor": "System",
+              "role": "system",
+              "action": "SEED_SHOP",
+              "details": "shop:8",
+              "prevHash": "85fa093fe7ddbfd74ec7774c2fbc08c2cb899a452ab5166fed7f531d095a5293",
+              "hash": "04ce57020e74bbe3f7670d9eab186e9473b94a9fdaec69c07ecd16c89e20767e"
+            },
+            {
+              "id": 68,
+              "timestamp": "2026-11-27T13:00:20.591Z",
+              "actor": "User #2",
+              "role": "owner",
+              "action": "CATALOG_SEEDED",
+              "details": "shop:1",
+              "prevHash": "04ce57020e74bbe3f7670d9eab186e9473b94a9fdaec69c07ecd16c89e20767e",
+              "hash": "212819ad74a94a5508976b5ac27f07d7fb80230df257113930e6270a82faf5ea"
+            },
+            {
+              "id": 69,
+              "timestamp": "2026-11-27T13:00:20.591Z",
+              "actor": "User #3",
+              "role": "owner",
+              "action": "CATALOG_SEEDED",
+              "details": "shop:2",
+              "prevHash": "212819ad74a94a5508976b5ac27f07d7fb80230df257113930e6270a82faf5ea",
+              "hash": "df870fae93c4baad963e8743fcc4014e8f37c146cc9467c186a65c5118c09969"
+            },
+            {
+              "id": 70,
+              "timestamp": "2026-11-27T13:00:20.591Z",
+              "actor": "User #4",
+              "role": "owner",
+              "action": "CATALOG_SEEDED",
+              "details": "shop:3",
+              "prevHash": "df870fae93c4baad963e8743fcc4014e8f37c146cc9467c186a65c5118c09969",
+              "hash": "02387460adaa4a200e772dc00a63b7eb90a5a6c32e306aee6474d178fb12a97b"
+            },
+            {
+              "id": 71,
+              "timestamp": "2026-11-27T13:00:20.591Z",
+              "actor": "User #6",
+              "role": "owner",
+              "action": "CATALOG_SEEDED",
+              "details": "shop:5",
+              "prevHash": "02387460adaa4a200e772dc00a63b7eb90a5a6c32e306aee6474d178fb12a97b",
+              "hash": "c9161b618f817d2aa3bb2a19a77365a6f62757e116880bbd2f5b4510f37bec9c"
+            },
+            {
+              "id": 72,
+              "timestamp": "2026-11-27T13:00:29.015Z",
+              "actor": "User #2",
+              "role": "owner",
+              "action": "AUTH_LOGIN_SUCCESS",
+              "details": "user:2",
+              "prevHash": "c9161b618f817d2aa3bb2a19a77365a6f62757e116880bbd2f5b4510f37bec9c",
+              "hash": "11cbdad21677bb4ac86e01f3313e2cf428ecaab69a0a0f8d7ce24eb99860df3c"
+            },
+            {
+              "id": 73,
+              "timestamp": "2026-11-27T13:00:29.957Z",
+              "actor": "User #1",
+              "role": "admin",
+              "action": "AUTH_LOGIN_SUCCESS",
+              "details": "user:1",
+              "prevHash": "11cbdad21677bb4ac86e01f3313e2cf428ecaab69a0a0f8d7ce24eb99860df3c",
+              "hash": "412945245f0298f8aba21965149ea48fdba7de6457e30270a6a623e99dc59343"
+            },
+            {
+              "id": 74,
+              "timestamp": "2026-11-27T13:00:30.859Z",
+              "actor": "User #3",
+              "role": "owner",
+              "action": "AUTH_LOGIN_SUCCESS",
+              "details": "user:3",
+              "prevHash": "412945245f0298f8aba21965149ea48fdba7de6457e30270a6a623e99dc59343",
+              "hash": "6431e31ddf99fe96d50507225e701d9b2c08798db3d8c012c14c2d9d128d9fb1"
+            },
+            {
+              "id": 75,
+              "timestamp": "2026-11-27T13:00:31.831Z",
+              "actor": "User #2",
+              "role": "owner",
+              "action": "DENIED",
+              "details": "PATCH /api/admin/shops",
+              "prevHash": "6431e31ddf99fe96d50507225e701d9b2c08798db3d8c012c14c2d9d128d9fb1",
+              "hash": "d8f6bc376901901e901dcd307379929f27c239937853218a39aad196a7758bc1"
+            },
+            {
+              "id": 76,
+              "timestamp": "2026-11-27T13:00:31.859Z",
+              "actor": "User #1",
+              "role": "admin",
+              "action": "DENIED",
+              "details": "GET /api/khata",
+              "prevHash": "d8f6bc376901901e901dcd307379929f27c239937853218a39aad196a7758bc1",
+              "hash": "7cd112af4114a3a6d6b12eec08eaf82aa4886d55b7ff2550e189975d4f7a0982"
+            },
+            {
+              "id": 77,
+              "timestamp": "2026-11-27T13:00:32.789Z",
+              "actor": "User #2",
+              "role": "owner",
+              "action": "AUTH_LOGOUT",
+              "details": "user:2",
+              "prevHash": "7cd112af4114a3a6d6b12eec08eaf82aa4886d55b7ff2550e189975d4f7a0982",
+              "hash": "d87847d3206ceeee097588ed77b7c13a01bab05d771009a8d42d18354c305682"
+            },
+            {
+              "id": 78,
+              "timestamp": "2026-11-27T13:02:22.513Z",
+              "actor": "User #10",
+              "role": "owner",
+              "action": "SHOP_REGISTERED",
+              "details": "shop:9",
+              "prevHash": "d87847d3206ceeee097588ed77b7c13a01bab05d771009a8d42d18354c305682",
+              "hash": "2b5607571e49f5837e2e85dabb754aec81e64dd11a8f245075e7f10490ad81fb"
+            },
+            {
+              "id": 79,
+              "timestamp": "2026-11-27T13:03:14.218Z",
+              "actor": "User #1",
+              "role": "admin",
+              "action": "AUTH_LOGIN_SUCCESS",
+              "details": "user:1",
+              "prevHash": "2b5607571e49f5837e2e85dabb754aec81e64dd11a8f245075e7f10490ad81fb",
+              "hash": "3a6feed44806cce859e2a61d0886cb45b023530a919a3d7fda1e1080e9e018b5"
+            }
+          ],
+          "verification": {
+            "valid": true,
+            "count": 79,
+            "latestHash": "3a6feed44806cce859e2a61d0886cb45b023530a919a3d7fda1e1080e9e018b5",
+            "message": "All stored audit records verified"
+          }
+        }
+      }
+    },
+    {
+      "at": "2026-11-27T13:03:28.707Z",
+      "label": "Browser request",
+      "request": {
+        "method": "GET",
+        "path": "/api/auth/me",
+        "authorization": "Bearer [redacted]",
+        "body": null
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "id": 1,
+          "name": "Sara Khan",
+          "role": "admin",
+          "shopId": null
+        }
+      }
+    },
+    {
+      "at": "2026-11-27T13:03:28.716Z",
+      "label": "Browser request",
+      "request": {
+        "method": "GET",
+        "path": "/api/admin/shops",
+        "authorization": "Bearer [redacted]",
+        "body": null
+      },
+      "response": {
+        "status": 200,
+        "body": [
+          {
+            "id": 9,
+            "name": "Activity 6 Browser Store",
+            "category": "Grocery & Kiryana",
+            "city": "Multan",
+            "address": "6 Test Bazaar, Multan",
+            "description": "",
+            "status": "Pending",
+            "reject_reason": null,
+            "created_at": "2026-11-27T13:02:22.513Z",
+            "owner_name": "Activity Six Owner",
+            "owner_phone": "0300-***-**67"
+          },
+          {
+            "id": 8,
+            "name": "Chenab Market",
+            "category": "General Store",
+            "city": "Faisalabad",
+            "address": "Shop 8, Main Bazaar",
+            "description": "Local shop serving Faisalabad.",
+            "status": "Pending",
+            "reject_reason": null,
+            "created_at": "2026-11-27T13:00:20.591Z",
+            "owner_name": "Tariq Noor",
+            "owner_phone": "0300-***-**67"
+          },
+          {
+            "id": 7,
+            "name": "City Pharmacy",
+            "category": "Pharmacy",
+            "city": "Islamabad",
+            "address": "Shop 7, Main Bazaar",
+            "description": "Local shop serving Islamabad.",
+            "status": "Suspended",
+            "reject_reason": null,
+            "created_at": "2026-11-27T13:00:20.307Z",
+            "owner_name": "Hina Aziz",
+            "owner_phone": "0300-***-**66"
+          },
+          {
+            "id": 6,
+            "name": "Pindi Hardware",
+            "category": "Hardware",
+            "city": "Rawalpindi",
+            "address": "Shop 6, Main Bazaar",
+            "description": "Local shop serving Rawalpindi.",
+            "status": "Rejected",
+            "reject_reason": "Application incomplete.",
+            "created_at": "2026-11-27T13:00:20.014Z",
+            "owner_name": "Omar Khan",
+            "owner_phone": "0300-***-**65"
+          },
+          {
+            "id": 5,
+            "name": "Mehran Bakery",
+            "category": "Food & Bakery",
+            "city": "Karachi",
+            "address": "Shop 5, Main Bazaar",
+            "description": "Local shop serving Karachi.",
+            "status": "Active",
+            "reject_reason": null,
+            "created_at": "2026-11-27T13:00:19.750Z",
+            "owner_name": "Fatima Shah",
+            "owner_phone": "0300-***-**64"
+          },
+          {
+            "id": 4,
+            "name": "Iqbal Electronics",
+            "category": "Electronics",
+            "city": "Karachi",
+            "address": "Shop 4, Main Bazaar",
+            "description": "Local shop serving Karachi.",
+            "status": "Pending",
+            "reject_reason": null,
+            "created_at": "2026-11-27T13:00:19.471Z",
+            "owner_name": "Ali Tariq",
+            "owner_phone": "0300-***-**63"
+          },
+          {
+            "id": 3,
+            "name": "Safa Textiles",
+            "category": "Clothing",
+            "city": "Lahore",
+            "address": "Shop 3, Main Bazaar",
+            "description": "Local shop serving Lahore.",
+            "status": "Active",
+            "reject_reason": null,
+            "created_at": "2026-11-27T13:00:19.199Z",
+            "owner_name": "Farah Noor",
+            "owner_phone": "0300-***-**62"
+          },
+          {
+            "id": 2,
+            "name": "Al-Madina Mart",
+            "category": "General Store",
+            "city": "Lahore",
+            "address": "Shop 2, Main Bazaar",
+            "description": "Local shop serving Lahore.",
+            "status": "Active",
+            "reject_reason": null,
+            "created_at": "2026-11-27T13:00:18.905Z",
+            "owner_name": "Bilal Ahmed",
+            "owner_phone": "0300-***-**61"
+          },
+          {
+            "id": 1,
+            "name": "Bismillah General Store",
+            "category": "General Store",
+            "city": "Multan",
+            "address": "Shop 1, Main Bazaar",
+            "description": "Local shop serving Multan.",
+            "status": "Active",
+            "reject_reason": null,
+            "created_at": "2026-11-27T13:00:18.613Z",
+            "owner_name": "Hamza Ali",
+            "owner_phone": "0300-***-**60"
+          }
+        ]
+      }
+    },
+    {
+      "at": "2026-11-27T13:03:41.577Z",
+      "label": "Browser request",
+      "request": {
+        "method": "PATCH",
+        "path": "/api/admin/shops/9/status",
+        "authorization": "Bearer [redacted]",
+        "body": {
+          "status": "Active"
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "shopId": 9,
+          "status": "Active"
+        }
+      }
+    },
+    {
+      "at": "2026-11-27T13:03:54.735Z",
+      "label": "Browser request",
+      "request": {
+        "method": "GET",
+        "path": "/api/shops/public",
+        "authorization": "none",
+        "body": null
+      },
+      "response": {
+        "status": 200,
+        "body": [
+          {
+            "id": 9,
+            "name": "Activity 6 Browser Store",
+            "category": "Grocery & Kiryana",
+            "city": "Multan",
+            "address": "6 Test Bazaar, Multan",
+            "description": "",
+            "public_phone": null
+          },
+          {
+            "id": 5,
+            "name": "Mehran Bakery",
+            "category": "Food & Bakery",
+            "city": "Karachi",
+            "address": "Shop 5, Main Bazaar",
+            "description": "Local shop serving Karachi.",
+            "public_phone": null
+          },
+          {
+            "id": 3,
+            "name": "Safa Textiles",
+            "category": "Clothing",
+            "city": "Lahore",
+            "address": "Shop 3, Main Bazaar",
+            "description": "Local shop serving Lahore.",
+            "public_phone": null
+          },
+          {
+            "id": 2,
+            "name": "Al-Madina Mart",
+            "category": "General Store",
+            "city": "Lahore",
+            "address": "Shop 2, Main Bazaar",
+            "description": "Local shop serving Lahore.",
+            "public_phone": null
+          },
+          {
+            "id": 1,
+            "name": "Bismillah General Store",
+            "category": "General Store",
+            "city": "Multan",
+            "address": "Shop 1, Main Bazaar",
+            "description": "Local shop serving Multan.",
+            "public_phone": null
+          }
+        ]
+      }
+    },
+    {
+      "at": "2026-11-27T13:04:18.781Z",
+      "label": "Browser request",
+      "request": {
+        "method": "POST",
+        "path": "/api/auth/login",
+        "authorization": "none",
+        "body": {
+          "email": "shopowner@dukaansaathi.pk",
+          "password": "[redacted]"
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "token": "[redacted]",
+          "user": {
+            "id": 2,
+            "name": "Hamza Ali",
+            "role": "owner",
+            "shopId": 1
+          }
+        }
+      }
+    },
+    {
+      "at": "2026-11-27T13:04:18.850Z",
+      "label": "Browser request",
+      "request": {
+        "method": "GET",
+        "path": "/api/auth/me",
+        "authorization": "Bearer [redacted]",
+        "body": null
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "id": 2,
+          "name": "Hamza Ali",
+          "role": "owner",
+          "shopId": 1
+        }
+      }
+    },
+    {
+      "at": "2026-11-27T13:04:18.902Z",
+      "label": "Browser request",
+      "request": {
+        "method": "GET",
+        "path": "/api/shops/mine",
+        "authorization": "Bearer [redacted]",
+        "body": null
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "id": 1,
+          "name": "Bismillah General Store",
+          "category": "General Store",
+          "city": "Multan",
+          "address": "Shop 1, Main Bazaar",
+          "description": "Local shop serving Multan.",
+          "status": "Active",
+          "reject_reason": null,
+          "created_at": "2026-11-27T13:00:18.613Z"
+        }
+      }
+    },
+    {
+      "at": "2026-11-27T13:04:18.907Z",
+      "label": "Browser request",
+      "request": {
+        "method": "GET",
+        "path": "/api/khata/customers?view=summary",
+        "authorization": "Bearer [redacted]",
+        "body": null
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "totalDue": 21900,
+          "customerCount": 8,
+          "customersWithDues": 8,
+          "paymentsToday": 0,
+          "creditsToday": 0,
+          "paymentsCountToday": 0
+        }
+      }
+    },
+    {
+      "at": "2026-11-27T13:04:18.914Z",
+      "label": "Browser request",
+      "request": {
+        "method": "GET",
+        "path": "/api/khata/collections",
+        "authorization": "Bearer [redacted]",
+        "body": null
+      },
+      "response": {
+        "status": 200,
+        "body": [
+          {
+            "day": "2026-11-24",
+            "amount": 500
+          },
+          {
+            "day": "2026-11-25",
+            "amount": 750
+          },
+          {
+            "day": "2026-11-26",
+            "amount": 750
+          }
+        ]
+      }
+    },
+    {
+      "at": "2026-11-27T13:04:18.921Z",
+      "label": "Browser request",
+      "request": {
+        "method": "GET",
+        "path": "/api/khata/activity",
+        "authorization": "Bearer [redacted]",
+        "body": null
+      },
+      "response": {
+        "status": 200,
+        "body": [
+          {
+            "id": 81,
+            "time": "2026-11-27T13:04:18.772Z",
+            "action": "AUTH_LOGIN_SUCCESS",
+            "target": "user:2",
+            "detail": ""
+          },
+          {
+            "id": 77,
+            "time": "2026-11-27T13:00:32.789Z",
+            "action": "AUTH_LOGOUT",
+            "target": "user:2",
+            "detail": ""
+          },
+          {
+            "id": 75,
+            "time": "2026-11-27T13:00:31.831Z",
+            "action": "DENIED",
+            "target": "PATCH /api/admin/shops",
+            "detail": "admin"
+          },
+          {
+            "id": 72,
+            "time": "2026-11-27T13:00:29.015Z",
+            "action": "AUTH_LOGIN_SUCCESS",
+            "target": "user:2",
+            "detail": ""
+          },
+          {
+            "id": 68,
+            "time": "2026-11-27T13:00:20.591Z",
+            "action": "CATALOG_SEEDED",
+            "target": "shop:1",
+            "detail": ""
+          },
+          {
+            "id": 41,
+            "time": "2026-11-27T13:00:18.617Z",
+            "action": "KHATA_ENTRY_CREATED",
+            "target": "entry:31",
+            "detail": "credit:1635"
+          },
+          {
+            "id": 40,
+            "time": "2026-11-27T13:00:18.617Z",
+            "action": "KHATA_ENTRY_CREATED",
+            "target": "entry:30",
+            "detail": "payment:250"
+          },
+          {
+            "id": 39,
+            "time": "2026-11-27T13:00:18.617Z",
+            "action": "KHATA_ENTRY_CREATED",
+            "target": "entry:29",
+            "detail": "credit:1475"
+          },
+          {
+            "id": 38,
+            "time": "2026-11-27T13:00:18.617Z",
+            "action": "KHATA_ENTRY_CREATED",
+            "target": "entry:28",
+            "detail": "credit:1395"
+          },
+          {
+            "id": 37,
+            "time": "2026-11-27T13:00:18.617Z",
+            "action": "CUSTOMER_CREATED",
+            "target": "customer:8",
+            "detail": ""
+          },
+          {
+            "id": 36,
+            "time": "2026-11-27T13:00:18.617Z",
+            "action": "KHATA_ENTRY_CREATED",
+            "target": "entry:27",
+            "detail": "payment:250"
+          },
+          {
+            "id": 35,
+            "time": "2026-11-27T13:00:18.617Z",
+            "action": "KHATA_ENTRY_CREATED",
+            "target": "entry:26",
+            "detail": "credit:1340"
+          },
+          {
+            "id": 34,
+            "time": "2026-11-27T13:00:18.617Z",
+            "action": "KHATA_ENTRY_CREATED",
+            "target": "entry:25",
+            "detail": "credit:1260"
+          },
+          {
+            "id": 33,
+            "time": "2026-11-27T13:00:18.617Z",
+            "action": "CUSTOMER_CREATED",
+            "target": "customer:7",
+            "detail": ""
+          },
+          {
+            "id": 32,
+            "time": "2026-11-27T13:00:18.617Z",
+            "action": "KHATA_ENTRY_CREATED",
+            "target": "entry:24",
+            "detail": "credit:1445"
+          },
+          {
+            "id": 31,
+            "time": "2026-11-27T13:00:18.617Z",
+            "action": "KHATA_ENTRY_CREATED",
+            "target": "entry:23",
+            "detail": "credit:1365"
+          },
+          {
+            "id": 30,
+            "time": "2026-11-27T13:00:18.617Z",
+            "action": "KHATA_ENTRY_CREATED",
+            "target": "entry:22",
+            "detail": "payment:250"
+          },
+          {
+            "id": 29,
+            "time": "2026-11-27T13:00:18.617Z",
+            "action": "KHATA_ENTRY_CREATED",
+            "target": "entry:21",
+            "detail": "credit:1205"
+          },
+          {
+            "id": 28,
+            "time": "2026-11-27T13:00:18.617Z",
+            "action": "KHATA_ENTRY_CREATED",
+            "target": "entry:20",
+            "detail": "credit:1125"
+          },
+          {
+            "id": 27,
+            "time": "2026-11-27T13:00:18.617Z",
+            "action": "CUSTOMER_CREATED",
+            "target": "customer:6",
+            "detail": ""
+          },
+          {
+            "id": 26,
+            "time": "2026-11-27T13:00:18.617Z",
+            "action": "KHATA_ENTRY_CREATED",
+            "target": "entry:19",
+            "detail": "credit:1230"
+          },
+          {
+            "id": 25,
+            "time": "2026-11-27T13:00:18.617Z",
+            "action": "KHATA_ENTRY_CREATED",
+            "target": "entry:18",
+            "detail": "payment:250"
+          },
+          {
+            "id": 24,
+            "time": "2026-11-27T13:00:18.617Z",
+            "action": "KHATA_ENTRY_CREATED",
+            "target": "entry:17",
+            "detail": "credit:1070"
+          },
+          {
+            "id": 23,
+            "time": "2026-11-27T13:00:18.617Z",
+            "action": "KHATA_ENTRY_CREATED",
+            "target": "entry:16",
+            "detail": "credit:990"
+          },
+          {
+            "id": 22,
+            "time": "2026-11-27T13:00:18.617Z",
+            "action": "CUSTOMER_CREATED",
+            "target": "customer:5",
+            "detail": ""
+          },
+          {
+            "id": 21,
+            "time": "2026-11-27T13:00:18.616Z",
+            "action": "KHATA_ENTRY_CREATED",
+            "target": "entry:15",
+            "detail": "payment:250"
+          },
+          {
+            "id": 20,
+            "time": "2026-11-27T13:00:18.616Z",
+            "action": "KHATA_ENTRY_CREATED",
+            "target": "entry:14",
+            "detail": "credit:935"
+          },
+          {
+            "id": 19,
+            "time": "2026-11-27T13:00:18.616Z",
+            "action": "KHATA_ENTRY_CREATED",
+            "target": "entry:13",
+            "detail": "credit:855"
+          },
+          {
+            "id": 18,
+            "time": "2026-11-27T13:00:18.616Z",
+            "action": "CUSTOMER_CREATED",
+            "target": "customer:4",
+            "detail": ""
+          },
+          {
+            "id": 17,
+            "time": "2026-11-27T13:00:18.616Z",
+            "action": "KHATA_ENTRY_CREATED",
+            "target": "entry:12",
+            "detail": "credit:1040"
+          }
+        ]
+      }
+    },
+    {
+      "at": "2026-11-27T13:04:33.298Z",
+      "label": "Browser request",
+      "request": {
+        "method": "PATCH",
+        "path": "/api/admin/shops/4/status",
+        "authorization": "Bearer [redacted]",
+        "body": {
+          "status": "Active"
+        }
+      },
+      "response": {
+        "status": 403,
+        "body": {
+          "error": {
+            "code": "FORBIDDEN",
+            "message": "Access denied"
+          }
+        }
+      }
+    },
+    {
+      "at": "2026-11-27T13:04:45.276Z",
+      "label": "Browser request",
+      "request": {
+        "method": "PATCH",
+        "path": "/api/admin/shops/4/status",
+        "authorization": "Bearer [redacted]",
+        "body": {
+          "status": "Active"
+        }
+      },
+      "response": {
+        "status": 403,
+        "body": {
+          "error": {
+            "code": "FORBIDDEN",
+            "message": "Access denied"
+          }
+        }
+      }
+    },
+    {
+      "at": "2026-11-27T13:04:52.274Z",
+      "label": "Browser request",
+      "request": {
+        "method": "PATCH",
+        "path": "/api/admin/shops/4/status",
+        "authorization": "Bearer [redacted]",
+        "body": {
+          "status": "Active"
+        }
+      },
+      "response": {
+        "status": 403,
+        "body": {
+          "error": {
+            "code": "FORBIDDEN",
+            "message": "Access denied"
+          }
+        }
+      }
+    },
+    {
+      "at": "2026-11-27T13:05:07.314Z",
+      "label": "Browser request",
+      "request": {
+        "method": "PATCH",
+        "path": "/api/admin/shops/4/status",
+        "authorization": "Bearer [redacted]",
+        "body": {
+          "status": "Active"
+        }
+      },
+      "response": {
+        "status": 403,
+        "body": {
+          "error": {
+            "code": "FORBIDDEN",
+            "message": "Access denied"
+          }
+        }
+      }
+    },
+    {
+      "at": "2026-11-27T13:05:12.846Z",
+      "label": "Browser request",
+      "request": {
+        "method": "GET",
+        "path": "/api/auth/me",
+        "authorization": "Bearer [redacted]",
+        "body": null
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "id": 2,
+          "name": "Hamza Ali",
+          "role": "owner",
+          "shopId": 1
+        }
+      }
+    },
+    {
+      "at": "2026-11-27T13:05:12.882Z",
+      "label": "Browser request",
+      "request": {
+        "method": "GET",
+        "path": "/api/shops/mine",
+        "authorization": "Bearer [redacted]",
+        "body": null
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "id": 1,
+          "name": "Bismillah General Store",
+          "category": "General Store",
+          "city": "Multan",
+          "address": "Shop 1, Main Bazaar",
+          "description": "Local shop serving Multan.",
+          "status": "Active",
+          "reject_reason": null,
+          "created_at": "2026-11-27T13:00:18.613Z"
+        }
+      }
+    },
+    {
+      "at": "2026-11-27T13:05:12.887Z",
+      "label": "Browser request",
+      "request": {
+        "method": "GET",
+        "path": "/api/khata/customers",
+        "authorization": "Bearer [redacted]",
+        "body": null
+      },
+      "response": {
+        "status": 200,
+        "body": [
+          {
+            "id": 1,
+            "name": "Ahmed Raza",
+            "phone": "0300-***-**45",
+            "createdAt": "2026-11-27T13:00:18.614Z",
+            "balance": 730,
+            "lastActivity": "2026-11-26T13:00:18.614Z"
+          },
+          {
+            "id": 2,
+            "name": "Ayesha Malik",
+            "phone": "0300-***-**46",
+            "createdAt": "2026-11-27T13:00:18.614Z",
+            "balance": 1825,
+            "lastActivity": "2026-11-26T13:00:18.615Z"
+          },
+          {
+            "id": 3,
+            "name": "Usman Khan",
+            "phone": "0300-***-**47",
+            "createdAt": "2026-11-27T13:00:18.616Z",
+            "balance": 3270,
+            "lastActivity": "2026-11-26T13:00:18.616Z"
+          },
+          {
+            "id": 4,
+            "name": "Zainab Bibi",
+            "phone": "0300-***-**48",
+            "createdAt": "2026-11-27T13:00:18.616Z",
+            "balance": 1540,
+            "lastActivity": "2026-11-26T13:00:18.616Z"
+          },
+          {
+            "id": 5,
+            "name": "Bilal Tariq",
+            "phone": "0300-***-**49",
+            "createdAt": "2026-11-27T13:00:18.617Z",
+            "balance": 3040,
+            "lastActivity": "2026-11-26T13:00:18.617Z"
+          },
+          {
+            "id": 6,
+            "name": "Sadia Noor",
+            "phone": "0300-***-**50",
+            "createdAt": "2026-11-27T13:00:18.617Z",
+            "balance": 4890,
+            "lastActivity": "2026-11-26T13:00:18.617Z"
+          },
+          {
+            "id": 7,
+            "name": "Nadeem Iqbal",
+            "phone": "0300-***-**51",
+            "createdAt": "2026-11-27T13:00:18.617Z",
+            "balance": 2350,
+            "lastActivity": "2026-11-26T13:00:18.617Z"
+          },
+          {
+            "id": 8,
+            "name": "Hassan Ali",
+            "phone": "0300-***-**52",
+            "createdAt": "2026-11-27T13:00:18.617Z",
+            "balance": 4255,
+            "lastActivity": "2026-11-26T13:00:18.617Z"
+          }
+        ]
+      }
+    },
+    {
+      "at": "2026-11-27T13:05:29.303Z",
+      "label": "Browser request",
+      "request": {
+        "method": "POST",
+        "path": "/api/khata/customers",
+        "authorization": "Bearer [redacted]",
+        "body": {
+          "name": "Activity Six Customer",
+          "phone": "03001234567"
+        }
+      },
+      "response": {
+        "status": 201,
+        "body": {
+          "id": 13,
+          "name": "Activity Six Customer",
+          "phone": "0300-***-**67",
+          "createdAt": "2026-11-27T13:05:29.284Z",
+          "balance": 0,
+          "lastActivity": null
+        }
+      }
+    },
+    {
+      "at": "2026-11-27T13:06:30.828Z",
+      "label": "Browser request",
+      "request": {
+        "method": "POST",
+        "path": "/api/khata/entries",
+        "authorization": "Bearer [redacted]",
+        "body": {
+          "customerId": 13,
+          "type": "credit",
+          "amount": 500,
+          "note": "Activity 6 credit demonstration"
+        }
+      },
+      "response": {
+        "status": 201,
+        "body": {
+          "entry": {
+            "id": 47,
+            "customerId": 13,
+            "type": "credit",
+            "amount": 500,
+            "note": "Activity 6 credit demonstration",
+            "createdAt": "2026-11-27T13:06:30.810Z",
+            "runningBalance": 500
+          },
+          "balance": 500
+        }
+      }
+    },
+    {
+      "at": "2026-11-27T13:06:30.855Z",
+      "label": "Browser request",
+      "request": {
+        "method": "GET",
+        "path": "/api/khata/customers",
+        "authorization": "Bearer [redacted]",
+        "body": null
+      },
+      "response": {
+        "status": 200,
+        "body": [
+          {
+            "id": 1,
+            "name": "Ahmed Raza",
+            "phone": "0300-***-**45",
+            "createdAt": "2026-11-27T13:00:18.614Z",
+            "balance": 730,
+            "lastActivity": "2026-11-26T13:00:18.614Z"
+          },
+          {
+            "id": 2,
+            "name": "Ayesha Malik",
+            "phone": "0300-***-**46",
+            "createdAt": "2026-11-27T13:00:18.614Z",
+            "balance": 1825,
+            "lastActivity": "2026-11-26T13:00:18.615Z"
+          },
+          {
+            "id": 3,
+            "name": "Usman Khan",
+            "phone": "0300-***-**47",
+            "createdAt": "2026-11-27T13:00:18.616Z",
+            "balance": 3270,
+            "lastActivity": "2026-11-26T13:00:18.616Z"
+          },
+          {
+            "id": 4,
+            "name": "Zainab Bibi",
+            "phone": "0300-***-**48",
+            "createdAt": "2026-11-27T13:00:18.616Z",
+            "balance": 1540,
+            "lastActivity": "2026-11-26T13:00:18.616Z"
+          },
+          {
+            "id": 5,
+            "name": "Bilal Tariq",
+            "phone": "0300-***-**49",
+            "createdAt": "2026-11-27T13:00:18.617Z",
+            "balance": 3040,
+            "lastActivity": "2026-11-26T13:00:18.617Z"
+          },
+          {
+            "id": 6,
+            "name": "Sadia Noor",
+            "phone": "0300-***-**50",
+            "createdAt": "2026-11-27T13:00:18.617Z",
+            "balance": 4890,
+            "lastActivity": "2026-11-26T13:00:18.617Z"
+          },
+          {
+            "id": 7,
+            "name": "Nadeem Iqbal",
+            "phone": "0300-***-**51",
+            "createdAt": "2026-11-27T13:00:18.617Z",
+            "balance": 2350,
+            "lastActivity": "2026-11-26T13:00:18.617Z"
+          },
+          {
+            "id": 8,
+            "name": "Hassan Ali",
+            "phone": "0300-***-**52",
+            "createdAt": "2026-11-27T13:00:18.617Z",
+            "balance": 4255,
+            "lastActivity": "2026-11-26T13:00:18.617Z"
+          },
+          {
+            "id": 13,
+            "name": "Activity Six Customer",
+            "phone": "0300-***-**67",
+            "createdAt": "2026-11-27T13:05:29.284Z",
+            "balance": 500,
+            "lastActivity": "2026-11-27T13:06:30.810Z"
+          }
+        ]
+      }
+    },
+    {
+      "at": "2026-11-27T13:08:23.449Z",
+      "label": "Module follow-up login",
+      "request": {
+        "method": "POST",
+        "path": "/api/auth/login",
+        "authorization": "none",
+        "body": {
+          "email": "shopowner@dukaansaathi.pk",
+          "password": "[redacted]"
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "token": "[redacted]",
+          "user": {
+            "id": 2,
+            "name": "Hamza Ali",
+            "role": "owner",
+            "shopId": 1
+          }
+        }
+      }
+    },
+    {
+      "at": "2026-11-27T13:08:23.470Z",
+      "label": "Retrieve saved credit",
+      "request": {
+        "method": "GET",
+        "path": "/api/khata/customers/13/entries",
+        "authorization": "Bearer [redacted]",
+        "body": null
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "entries": [
+            {
+              "id": 47,
+              "customerId": 13,
+              "type": "credit",
+              "amount": 500,
+              "note": "Activity 6 credit demonstration",
+              "createdAt": "2026-11-27T13:06:30.810Z",
+              "runningBalance": 500
+            }
+          ],
+          "balance": 500
+        }
+      }
+    },
+    {
+      "at": "2026-11-27T13:08:23.491Z",
+      "label": "Submit payment through API",
+      "request": {
+        "method": "POST",
+        "path": "/api/khata/entries",
+        "authorization": "Bearer [redacted]",
+        "body": {
+          "customerId": 13,
+          "type": "payment",
+          "amount": 125,
+          "note": "Activity 6 API payment verification"
+        }
+      },
+      "response": {
+        "status": 201,
+        "body": {
+          "entry": {
+            "id": 48,
+            "customerId": 13,
+            "type": "payment",
+            "amount": 125,
+            "note": "Activity 6 API payment verification",
+            "createdAt": "2026-11-27T13:08:23.481Z",
+            "runningBalance": 375
+          },
+          "balance": 375
+        }
+      }
+    },
+    {
+      "at": "2026-11-27T13:08:23.501Z",
+      "label": "Retrieve saved credit and payment",
+      "request": {
+        "method": "GET",
+        "path": "/api/khata/customers/13/entries",
+        "authorization": "Bearer [redacted]",
+        "body": null
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "entries": [
+            {
+              "id": 47,
+              "customerId": 13,
+              "type": "credit",
+              "amount": 500,
+              "note": "Activity 6 credit demonstration",
+              "createdAt": "2026-11-27T13:06:30.810Z",
+              "runningBalance": 500
+            },
+            {
+              "id": 48,
+              "customerId": 13,
+              "type": "payment",
+              "amount": 125,
+              "note": "Activity 6 API payment verification",
+              "createdAt": "2026-11-27T13:08:23.481Z",
+              "runningBalance": 375
+            }
+          ],
+          "balance": 375
+        }
+      }
+    },
+    {
+      "at": "2026-11-27T13:10:05.902Z",
+      "label": "Browser request",
+      "request": {
+        "method": "POST",
+        "path": "/api/auth/logout",
+        "authorization": "Bearer [redacted]",
+        "body": null
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "message": "Signed out"
+        }
+      }
+    },
+    {
+      "at": "2026-11-27T13:12:17.894Z",
+      "label": "Browser request",
+      "request": {
+        "method": "POST",
+        "path": "/api/auth/logout",
+        "authorization": "Bearer [redacted]",
+        "body": null
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "message": "Signed out"
+        }
+      }
+    }
+  ]
+}

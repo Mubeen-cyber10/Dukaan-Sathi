@@ -1,0 +1,117 @@
+{
+  "verificationDate": "2026-11-27",
+  "scope": "Existing Dukaan Saathi source; screenshots use disposable data at localhost:3001.",
+  "automatedSuite": {
+    "tests": 41,
+    "passed": 41,
+    "failed": 0,
+    "output": "evidence/tests-output.txt"
+  },
+  "logout": {
+    "sessionStorageEntries": 0,
+    "localStorageKeys": [
+      "ds-theme"
+    ],
+    "nonemptyInputs": 0,
+    "openSensitivePanels": 0,
+    "customerOptionsRetained": 0,
+    "customerNameRetained": false,
+    "customerPhoneRetained": false
+  },
+  "helper": {
+    "file": "js/password_strength_helper.js",
+    "sha256": "5ce261d992956f30bc7fc13d57a8c5525eea9d9589172ff68d90ce315484436e",
+    "implementationChanged": false,
+    "feedbackExamples": [
+      {
+        "input": "short",
+        "level": "Weak",
+        "score": 0
+      },
+      {
+        "input": "Abcdef12",
+        "level": "Moderate",
+        "score": 3
+      },
+      {
+        "input": "Abcdef123456789!",
+        "level": "Strong",
+        "score": 5
+      }
+    ]
+  },
+  "browserXssObservation": {
+    "input": "<img src=x onerror=alert(1)> <script>alert(1)</script>",
+    "displayedLiterally": true,
+    "injectedImgOrScriptElements": 0,
+    "alertDialogOpened": false,
+    "screenshot": "09-xss-literal-text.jpg"
+  },
+  "screenshots": [
+    {
+      "name": "01-registration-validation.jpg",
+      "bytes": 199144,
+      "sha256": "63f2553f95e35e18b20bffb7212216e2415af9aa2c3db530dd6c19a8e549a1b1"
+    },
+    {
+      "name": "02-password-weak.jpg",
+      "bytes": 55580,
+      "sha256": "176c857c47bbc56e162e89ba368041c2d3efb310b29b7f168d5d3d98979649aa"
+    },
+    {
+      "name": "03-password-moderate.jpg",
+      "bytes": 56659,
+      "sha256": "0e9f255b27eb71aeefc3ea8c880797011c7da3f8cb151a4373fca5f8d4a96722"
+    },
+    {
+      "name": "04-password-strong.jpg",
+      "bytes": 57371,
+      "sha256": "aad1bd14581739579cb552bc98e1429d0352b8b9ece9170d9f0e388632f65ad7"
+    },
+    {
+      "name": "05-file-unsupported.jpg",
+      "bytes": 58154,
+      "sha256": "78f2a64fd6df05ae38178f5d3c40e85004f58c87ee7b771874feb9a3f2d30710"
+    },
+    {
+      "name": "06-file-oversized.jpg",
+      "bytes": 57104,
+      "sha256": "e986acf0da9566b3a406ace9b2c265ee9bdd081c6aefbb606d96b32dc5122059"
+    },
+    {
+      "name": "07-file-permitted.jpg",
+      "bytes": 56884,
+      "sha256": "9b6451aa220ebf691ee158b37a86df9a4adeae632084ea49d8fb9c7a51854f17"
+    },
+    {
+      "name": "08-registration-success.jpg",
+      "bytes": 188722,
+      "sha256": "9e2c69162a7dc51ca2775153802fac3df2d7608e43ccbc34397d4dd3eff544ba"
+    },
+    {
+      "name": "09-xss-literal-text.jpg",
+      "bytes": 39032,
+      "sha256": "34fd3e7d73d342c64f67cb3d233e1c783f09c0b357eb206657a45228a03cf441"
+    },
+    {
+      "name": "10-customer-invalid.jpg",
+      "bytes": 39253,
+      "sha256": "c5d7ca9dbc0e9ba92ccd3b56038beead004d686394a91a4c643cc435ad4af5c1"
+    },
+    {
+      "name": "11-customer-valid.jpg",
+      "bytes": 46419,
+      "sha256": "fb53274481b2659cea226f054f42e25b65ba74d8de8bfb0b11ee66ec6ef8ed35"
+    },
+    {
+      "name": "12-sensitive-panel-before-logout.jpg",
+      "bytes": 28253,
+      "sha256": "6e5c15f771612a3faa35737d96e70c277e23b21afb599fe01926c54aa3e7649c"
+    },
+    {
+      "name": "13-logout-cleared.jpg",
+      "bytes": 47393,
+      "sha256": "e1befa06b5c0ac5f42495b785a2de32b4759ee1d0105a7d4286949e9367cac10"
+    }
+  ]
+}

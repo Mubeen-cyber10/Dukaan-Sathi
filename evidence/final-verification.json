@@ -1,0 +1,363 @@
+{
+  "verificationDate": "2026-11-27",
+  "runtime": "v25.8.0",
+  "workingCopy": {
+    "tests": 41,
+    "passed": 41,
+    "failed": 0
+  },
+  "extractedSubmission": {
+    "tests": 41,
+    "passed": 41,
+    "failed": 0
+  },
+  "cleanInstall": {
+    "command": "npm ci --offline --ignore-scripts --no-audit --no-fund",
+    "environment": "Cached npm dependencies; Node.js built-in SQLite fallback",
+    "source": "Fresh extraction of the member submission built from the final test source."
+  },
+  "apiChecks": {
+    "passed": 19,
+    "failed": 0,
+    "recordedIn": "evidence/activity6-api-checks.json"
+  },
+  "persistence": {
+    "credit": 500,
+    "payment": 125,
+    "balance": 375,
+    "separateConnectionVerified": true,
+    "sqliteIntegrity": "ok",
+    "foreignKeyViolations": 0,
+    "auditChainValid": true
+  },
+  "wsesRanking": [
+    {
+      "name": "Authentication API",
+      "rank": 1,
+      "total": 30,
+      "scores": {
+        "accessibility": 5,
+        "sensitivity": 5,
+        "incidents": 1,
+        "complexity": 3
+      }
+    },
+    {
+      "name": "Shop registration and approval",
+      "rank": 1,
+      "total": 30,
+      "scores": {
+        "accessibility": 5,
+        "sensitivity": 5,
+        "incidents": 1,
+        "complexity": 3
+      }
+    },
+    {
+      "name": "Platform audit API",
+      "rank": 3,
+      "total": 26,
+      "scores": {
+        "accessibility": 3,
+        "sensitivity": 5,
+        "incidents": 1,
+        "complexity": 3
+      }
+    },
+    {
+      "name": "Digital Khata API",
+      "rank": 3,
+      "total": 26,
+      "scores": {
+        "accessibility": 3,
+        "sensitivity": 5,
+        "incidents": 1,
+        "complexity": 3
+      }
+    },
+    {
+      "name": "Order processing",
+      "rank": 3,
+      "total": 26,
+      "scores": {
+        "accessibility": 5,
+        "sensitivity": 3,
+        "incidents": 1,
+        "complexity": 5
+      }
+    },
+    {
+      "name": "SQLite database",
+      "rank": 6,
+      "total": 22,
+      "scores": {
+        "accessibility": 1,
+        "sensitivity": 5,
+        "incidents": 1,
+        "complexity": 3
+      }
+    },
+    {
+      "name": "Inventory management",
+      "rank": 7,
+      "total": 20,
+      "scores": {
+        "accessibility": 3,
+        "sensitivity": 3,
+        "incidents": 1,
+        "complexity": 3
+      }
+    },
+    {
+      "name": "Public shop directory",
+      "rank": 8,
+      "total": 16,
+      "scores": {
+        "accessibility": 5,
+        "sensitivity": 1,
+        "incidents": 1,
+        "complexity": 1
+      }
+    }
+  ],
+  "dependencies": {
+    "mubeen": {
+      "components": 6,
+      "matrix": [
+        [
+          0,
+          0,
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          1,
+          1,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "edges": 7
+    },
+    "ahmad": {
+      "components": 6,
+      "matrix": [
+        [
+          0,
+          0,
+          1,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          1,
+          1,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "edges": 9
+    }
+  },
+  "memberResponsibilities": [
+    {
+      "name": "Ahmad Abdullah",
+      "id": "23F-3027",
+      "module": "Digital Khata and complementary directory experience",
+      "responsibilities": [
+        [
+          "Frontend module",
+          "Customer creation, search/filter, ledger drawer, and two-step credit/payment entry."
+        ],
+        [
+          "Backend operations",
+          "Shop-scoped customer insertion, entry append, ledger retrieval, summary and collections."
+        ],
+        [
+          "Data and integrity",
+          "Customer/ledger relationships, calculated balances, append-only history and transactional audit events."
+        ],
+        [
+          "Security scope",
+          "Owner role, cross-shop isolation, amount/name/phone checks, masked contacts and audited reveal."
+        ],
+        [
+          "Architecture and assessment",
+          "Separate Khata dependency table, matrix, directed graph, failure paths and WSES review scope."
+        ],
+        [
+          "Integration and verification",
+          "Owner dashboard/Khata integration, persistence and access-control cases, module explanation and evidence review."
+        ]
+      ]
+    },
+    {
+      "name": "Muhammad Mubeen",
+      "id": "23F-3055",
+      "module": "Shop registration, approval and directory publication",
+      "responsibilities": [
+        [
+          "Frontend module",
+          "Shop application form, validation feedback, Pending status and administrator queue actions."
+        ],
+        [
+          "Backend operations",
+          "Registration insertion, application retrieval, status updates and Active-only public listing."
+        ],
+        [
+          "Data and integrity",
+          "User/shop relationships, unique applications, transactional status changes and audit events."
+        ],
+        [
+          "Security scope",
+          "Password hashing, registration validation/limits, admin role checks and masked owner information."
+        ],
+        [
+          "Architecture and assessment",
+          "Separate registration dependency table, matrix, directed graph, failure paths and WSES review scope."
+        ],
+        [
+          "Integration and verification",
+          "Registration/approval/publication integration, authentication and denial cases, module explanation and evidence review."
+        ]
+      ]
+    }
+  ],
+  "activityMap": [
+    {
+      "finalNumber": 1,
+      "topic": "Hosted frontend and connected pages",
+      "file": "DukaanSaathi_Activity_PDFs/DukaanSaathiActivity1.pdf",
+      "notes": "Historical public prototype; unguided teammate test not recorded."
+    },
+    {
+      "finalNumber": 2,
+      "topic": "Role-based prototype",
+      "file": "DukaanSaathi_Activity_PDFs/DukaanSaathiActivity2.md"
+    },
+    {
+      "finalNumber": 3,
+      "topic": "Separate modules and integration",
+      "file": "DukaanSaathi_Activity_PDFs/DukaanSaathiActivity3.pdf"
+    },
+    {
+      "finalNumber": 4,
+      "topic": "Individual dependency mapping",
+      "file": "DukaanSaathi_Activity_PDFs/DukaanSaathiActivity4.md"
+    },
+    {
+      "finalNumber": 5,
+      "topic": "WSES assessment and rankings",
+      "file": "docs/activities/WSES.md",
+      "interface": "admin-assessment.html"
+    },
+    {
+      "finalNumber": 6,
+      "topic": "Secure coding (supplied Activity 5)",
+      "file": "DukaanSaathi_Activity_PDFs/DukaanSaathiActivity5.pdf"
+    },
+    {
+      "finalNumber": 7,
+      "topic": "Backend integration (supplied Activity 6)",
+      "file": "DukaanSaathi_Activity_PDFs/DukaanSaathiActivity6.pdf"
+    }
+  ],
+  "screenshots": [
+    {
+      "path": "DukaanSaathi_Activity_PDFs/Activity6_Screenshots/06-ahmad-customer-created.jpg",
+      "sha256": "753544faeca18368d4e44649fdd7c1552412900509d0bbf4f2f5ba3f91c5fac9"
+    },
+    {
+      "path": "DukaanSaathi_Activity_PDFs/Activity6_Screenshots/02-mubeen-admin-queue.jpg",
+      "sha256": "132131d12545f19e67c5dff2753745d27125b68bd7d84e0898e67ea87f1d3d1d"
+    },
+    {
+      "path": "DukaanSaathi_Activity_PDFs/Activity5_Screenshots/09-xss-literal-text.jpg",
+      "sha256": "34fd3e7d73d342c64f67cb3d233e1c783f09c0b357eb206657a45228a03cf441"
+    },
+    {
+      "path": "DukaanSaathi_Activity_PDFs/Activity5_Screenshots/06-file-oversized.jpg",
+      "sha256": "e986acf0da9566b3a406ace9b2c265ee9bdd081c6aefbb606d96b32dc5122059"
+    }
+  ],
+  "limits": [
+    "The Activity 1 unguided teammate test is not recorded.",
+    "Individual classroom authorship, attendance and personal demonstration are not established by technical evidence.",
+    "Equal responsibility categories document scope allocation rather than measured coding time or verified 50/50 authorship.",
+    "The final integrated application is verified locally; the existing hosted URL serves the earlier frontend.",
+    "Activity 6 final payment/retrieval is API/database evidence after browser capture stopped during payment selection.",
+    "A full responsive visual regression and production deployment hardening are outside the recorded checks.",
+    "MFA enrollment, automatic password reset delivery, staff/customer ledger accounts and payment gateway/billing are roadmap items."
+  ]
+}

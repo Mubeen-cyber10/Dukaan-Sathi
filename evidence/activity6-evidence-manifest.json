@@ -1,0 +1,53 @@
+{
+  "verificationDate": "2026-11-27",
+  "apiChecksPassed": 19,
+  "fullSuitePassed": 41,
+  "screenshots": [
+    {
+      "name": "01-mubeen-registration-pending.jpg",
+      "bytes": 94986,
+      "sha256": "5b7999e2dc9b38e5f10e6341c9a4eaa9a1657bc61d94a45f6fe96ab9bf3c2bde"
+    },
+    {
+      "name": "02-mubeen-admin-queue.jpg",
+      "bytes": 90964,
+      "sha256": "132131d12545f19e67c5dff2753745d27125b68bd7d84e0898e67ea87f1d3d1d"
+    },
+    {
+      "name": "03-mubeen-approved.jpg",
+      "bytes": 86734,
+      "sha256": "4d5eca085a2433571ecba890246da401a33f2883b32eb501979142d9dd5684a1"
+    },
+    {
+      "name": "04-mubeen-publication.jpg",
+      "bytes": 74411,
+      "sha256": "1dbb0cfdf13034a2a04fb3694d9c2cc217a6f2a21070a93e906094cd53818d77"
+    },
+    {
+      "name": "05-owner-authorization-denied.jpg",
+      "bytes": 96082,
+      "sha256": "872bfe59fba7f47afc2f570059929c4f4410d092c6f7f19de2e7eed831f81c63"
+    },
+    {
+      "name": "06-ahmad-customer-created.jpg",
+      "bytes": 58172,
+      "sha256": "753544faeca18368d4e44649fdd7c1552412900509d0bbf4f2f5ba3f91c5fac9"
+    },
+    {
+      "name": "07-ahmad-credit-review.jpg",
+      "bytes": 44853,
+      "sha256": "98a131377e628760adafd93fda891ea0c3d53cd6612e725f9b5e5f074c791953"
+    }
+  ],
+  "browserCaptureLimitation": "Browser control stopped during payment selection because the active URL could not be verified. The payment and final retrieval were verified through HTTP and SQLite, not a subsequent browser capture.",
+  "actualHttpRecords": 51,
+  "sensitiveCredentialsRedacted": true,
+  "persistence": {
+    "shopId": 9,
+    "customerId": 13,
+    "credit": 500,
+    "payment": 125,
+    "finalBalance": 375,
+    "independentlyReopenedDatabase": true
+  }
+}

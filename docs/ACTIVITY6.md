@@ -29,6 +29,7 @@ Open [Dukaan Saathi locally](http://localhost:3000). Setup creates `.env` if mis
 | `customers` | Shop-scoped customer name and private mobile number |
 | `khata_entries` | Append-only credit and payment records. Balances use the sum of credits less payments. |
 | `audit_log` | Append-only events with timestamp, actor, action, target, detail, previous hash, and current hash |
+| `auth_sessions` | JWT session ID, user, expiry, and revocation flag for per-session logout |
 
 ## API
 
@@ -40,6 +41,7 @@ Protected calls require `Authorization: Bearer <token>`. Errors use `{error:{cod
 | --- | --- | --- | --- | --- | --- |
 | POST | `/api/auth/login` | Public | Any | Sign in with `{email,password}` and return `{token,user}` | `200`, `400` invalid body, `401` invalid credentials, `403` inactive, `429` throttled or locked |
 | GET | `/api/auth/me` | JWT | Any active user | Return `{id,name,role,shopId}` | `200`, `401` |
+| POST | `/api/auth/logout` | JWT | Any active user | Revoke the current JWT session | `200`, `401` |
 
 ### Module 1 — Registration and approval
 
@@ -67,7 +69,7 @@ Protected calls require `Authorization: Bearer <token>`. Errors use `{error:{cod
 
 | Command | Passed | Failed |
 | --- | ---: | ---: |
-| `npm test` (Windows, Node.js 25.8.0, built-in SQLite) | 19 | 0 |
+| Latest `npm test` (Windows, Node.js 25.8.0, built-in SQLite) | 41 | 0 |
 
 ## Six curl examples
 
@@ -106,3 +108,13 @@ curl -si -X PATCH "http://localhost:3000/api/admin/shops/$SHOP_ID/status" \
 - SQLite uses a single database file. Inventory, orders, reports, plan settings, support cases and actual audit verification now use the database. The Vercel static deployment does not run the Express backend.
 
 The complete final API table is in [API_ENDPOINTS.md](API_ENDPOINTS.md). Final changes and current evidence are in [FINAL_PROJECT.md](FINAL_PROJECT.md) and [PROJECT_SCOPE.md](PROJECT_SCOPE.md). The current npm test output is evidence/tests-output.txt.
+
+## Activity 6 submission report and repeatable evidence
+
+The submission PDF is `DukaanSaathi_Activity_PDFs/DukaanSaathiActivity6.pdf`. It documents the selected JavaScript/Node.js/Express backend, SQLite, both assigned backend modules, the relevant endpoint contracts, security checks, and captured interface evidence.
+
+Run `node scripts/activity6-evidence-server.js` to start the same application source with a fresh disposable database at `http://localhost:3001`. Stop any earlier evidence server on that port first. `node scripts/record-activity6-api.js` runs 19 live HTTP checks and saves redacted results in `evidence/activity6-api-checks.json` and actual request/response records in `evidence/activity6-http-records.json`.
+
+The browser evidence shows registration of Activity 6 Browser Store, application retrieval in the admin queue, approval, public publication, owner-role denial, customer creation, and credit review. The recorded requests confirm the browser credit was saved with status 201 and returned balance 500. Browser control later stopped during payment selection because it could not verify the active URL, so final payment/retrieval evidence is explicitly an HTTP/database check. `node scripts/verify-activity6-modules.js` verifies the recorded frontend requests, submits the demonstration payment, retrieves the ledger, and opens a separate SQLite connection to confirm saved records, integrity, foreign keys, password-hash format, and audit integrity. Its fixed demonstration names require that the documented browser workflow has been performed first.
+
+The two assigned module responsibilities remain distinct: Muhammad Mubeen - registration/approval; Ahmad Abdullah - Digital Khata. The report demonstrates implemented behavior and provides each module's explanation. It does not certify independent classroom authorship, attendance, or a personal oral demonstration.

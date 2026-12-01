@@ -15,4 +15,4 @@ Use the local Express server after `npm install`, `npm run setup`, and `npm star
 7. `07-admin-queue.png` — Sign out. Sign in with `admin@dukaansaathi.pk` and `Admin@12345`. Open `http://localhost:3000/admin-shops.html` and capture the pending shop in the approval queue. Click **Approve**.
 8. `08-approved-public-shop.png` — Open `http://localhost:3000/browse-shops.html`. Search for the approved shop name and capture it in the public directory.
 
-Keep screenshots free of passwords, full JWTs, private customer phone reveals, and personal identification numbers. Browser automation was unavailable because the browser permission for localhost was denied, so these screenshots require manual capture.
+Keep screenshots free of passwords, full JWTs, private customer phone reveals, and personal identification numbers. The earlier localhost permission issue was resolved and the ten PNG files above were captured. Three additional Activity 3 browser screenshots are included in DukaanSaathi_Activity_PDFs/Activity3_Screenshots/ and described in DukaanSaathi_Activity_PDFs/DukaanSaathiActivity3.md.

@@ -1,0 +1,42 @@
+{
+  "database": "SQLite",
+  "driver": "DatabaseSync",
+  "isolatedDatabase": "tmp/activity6/evidence.db",
+  "openedAgainThroughSeparateConnection": true,
+  "registeredShop": {
+    "id": 9,
+    "name": "Activity 6 Browser Store",
+    "status": "Active"
+  },
+  "customer": {
+    "id": 13,
+    "name": "Activity Six Customer",
+    "shopId": 1
+  },
+  "storedLedger": [
+    {
+      "type": "credit",
+      "amount": 500,
+      "note": "Activity 6 credit demonstration"
+    },
+    {
+      "type": "payment",
+      "amount": 125,
+      "note": "Activity 6 API payment verification"
+    }
+  ],
+  "computedBalance": 375,
+  "passwordStorage": {
+    "allStoredAsBcryptCost12": true,
+    "numberOfUsersChecked": 10,
+    "plaintextHashesOrPasswordsIncluded": false
+  },
+  "integrityCheck": "ok",
+  "foreignKeyViolations": 0,
+  "auditChainValid": true,
+  "demonstrationMethod": {
+    "registrationApprovalPublication": "Browser frontend -> actual API -> SQLite",
+    "customerCreationCredit": "Browser frontend -> actual API -> SQLite",
+    "paymentAndFinalRetrieval": "HTTP API checks plus independent SQLite read; no final payment browser capture"
+  }
+}

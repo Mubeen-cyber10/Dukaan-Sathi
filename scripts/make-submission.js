@@ -14,7 +14,7 @@ const files = [
   ...rootFiles, '.env.example', '.gitignore', 'vercel.json',
   'package.json', 'package-lock.json', 'README.md'
 ];
-const directories = ['css', 'js', 'server', 'tests', 'scripts', 'docs', 'evidence'];
+const directories = ['css', 'js', 'server', 'tests', 'scripts', 'docs', 'evidence', 'DukaanSaathi_Activity_PDFs'];
 const dbFiles = fs.readdirSync(path.join(root, 'db')).filter(name => /\.(js|sql)$/.test(name));
 
 async function packageOne(key, name, backup) {

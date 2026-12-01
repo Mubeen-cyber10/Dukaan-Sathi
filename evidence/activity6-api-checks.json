@@ -1,0 +1,166 @@
+{
+  "verificationDate": "2026-11-27",
+  "base": "http://localhost:3001",
+  "passed": 19,
+  "failed": 0,
+  "jwt": {
+    "algorithm": "HS256",
+    "expiresInSeconds": 1800,
+    "issuer": "dukaan-saathi",
+    "rawTokenRecorded": false
+  },
+  "results": [
+    {
+      "label": "Owner login",
+      "method": "POST",
+      "endpoint": "/api/auth/login",
+      "expectedStatus": 200,
+      "actualStatus": 200,
+      "passed": true
+    },
+    {
+      "label": "Admin login",
+      "method": "POST",
+      "endpoint": "/api/auth/login",
+      "expectedStatus": 200,
+      "actualStatus": 200,
+      "passed": true
+    },
+    {
+      "label": "Second owner login",
+      "method": "POST",
+      "endpoint": "/api/auth/login",
+      "expectedStatus": 200,
+      "actualStatus": 200,
+      "passed": true
+    },
+    {
+      "label": "Valid JWT",
+      "method": "GET",
+      "endpoint": "/api/auth/me",
+      "expectedStatus": 200,
+      "actualStatus": 200,
+      "passed": true
+    },
+    {
+      "label": "Missing JWT",
+      "method": "GET",
+      "endpoint": "/api/auth/me",
+      "expectedStatus": 401,
+      "actualStatus": 401,
+      "passed": true
+    },
+    {
+      "label": "Invalid JWT",
+      "method": "GET",
+      "endpoint": "/api/auth/me",
+      "expectedStatus": 401,
+      "actualStatus": 401,
+      "passed": true
+    },
+    {
+      "label": "Modified JWT",
+      "method": "GET",
+      "endpoint": "/api/auth/me",
+      "expectedStatus": 401,
+      "actualStatus": 401,
+      "passed": true
+    },
+    {
+      "label": "Wrong password",
+      "method": "POST",
+      "endpoint": "/api/auth/login",
+      "expectedStatus": 401,
+      "actualStatus": 401,
+      "passed": true
+    },
+    {
+      "label": "Read active shop",
+      "method": "GET",
+      "endpoint": "/api/shops/mine",
+      "expectedStatus": 200,
+      "actualStatus": 200,
+      "passed": true
+    },
+    {
+      "label": "Owner denied approval",
+      "method": "PATCH",
+      "endpoint": "/api/admin/shops/1/status",
+      "expectedStatus": 403,
+      "actualStatus": 403,
+      "passed": true
+    },
+    {
+      "label": "Denied approval unchanged",
+      "method": "GET",
+      "endpoint": "/api/shops/mine",
+      "expectedStatus": 200,
+      "actualStatus": 200,
+      "passed": true
+    },
+    {
+      "label": "Admin denied Khata",
+      "method": "GET",
+      "endpoint": "/api/khata/customers",
+      "expectedStatus": 403,
+      "actualStatus": 403,
+      "passed": true
+    },
+    {
+      "label": "Read second shop customers",
+      "method": "GET",
+      "endpoint": "/api/khata/customers",
+      "expectedStatus": 200,
+      "actualStatus": 200,
+      "passed": true
+    },
+    {
+      "label": "Cross-shop record denied",
+      "method": "GET",
+      "endpoint": "/api/khata/customers/9/entries",
+      "expectedStatus": 404,
+      "actualStatus": 404,
+      "passed": true
+    },
+    {
+      "label": "Read owner customers",
+      "method": "GET",
+      "endpoint": "/api/khata/customers",
+      "expectedStatus": 200,
+      "actualStatus": 200,
+      "passed": true
+    },
+    {
+      "label": "Invalid amount rejected",
+      "method": "POST",
+      "endpoint": "/api/khata/entries",
+      "expectedStatus": 400,
+      "actualStatus": 400,
+      "passed": true
+    },
+    {
+      "label": "SQL injection rejected",
+      "method": "POST",
+      "endpoint": "/api/auth/login",
+      "expectedStatus": 401,
+      "actualStatus": 401,
+      "passed": true
+    },
+    {
+      "label": "Logout",
+      "method": "POST",
+      "endpoint": "/api/auth/logout",
+      "expectedStatus": 200,
+      "actualStatus": 200,
+      "passed": true
+    },
+    {
+      "label": "Logout revokes JWT",
+      "method": "GET",
+      "endpoint": "/api/auth/me",
+      "expectedStatus": 401,
+      "actualStatus": 401,
+      "passed": true
+    }
+  ]
+}

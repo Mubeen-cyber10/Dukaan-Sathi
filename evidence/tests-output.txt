@@ -2,22 +2,22 @@
 > dukaan-saathi@1.0.0 test
 > node --test tests/api.test.js tests/assessment.test.js tests/final.test.js
 
-✔ 01 Owner and admin login issue 30-minute HS256 JWTs (698.0727ms)
-✔ 02 Wrong password returns generic invalid credentials (297.5732ms)
-✔ 03 SQL injection regression fixtures cannot sign in or expose shop data (266.9547ms)
-✔ 04 A valid token can load the current user (3.3841ms)
-✔ 05 Protected API requires a token (2.995ms)
-✔ 06 A garbage token receives the generic authentication error (2.1267ms)
-✔ 07 Editing a token payload invalidates its signature (2.2954ms)
-✔ 08 An unsigned alg=none token is rejected (2.4195ms)
-✔ 09 An expired HS256 token is rejected (2.7578ms)
-✔ 10 An owner cannot change an admin shop status (9.1195ms)
-✔ 11 Khata routes deny the admin role (41.1433ms)
-✔ 12 Khata enforces tenant isolation on listings, ledgers, reveals and writes (262.2057ms)
-✔ 13 Validation rejects empty names, long notes, invalid amounts and unknown fields (9.2766ms)
-✔ 14 Credit and payment persist with correct running balances (16.7605ms)
-✔ 15 SQLite rejects updates and deletes on the append-only tables (1.4403ms)
-✔ 16 Registration stays private and blocks login until admin approval (986.9446ms)
+✔ 01 Owner and admin login issue 30-minute HS256 JWTs (543.4712ms)
+✔ 02 Wrong password returns generic invalid credentials (242.4138ms)
+✔ 03 SQL injection regression fixtures cannot sign in or expose shop data (240.994ms)
+✔ 04 A valid token can load the current user (4.9028ms)
+✔ 05 Protected API requires a token (4.5891ms)
+✔ 06 A garbage token receives the generic authentication error (3.4925ms)
+✔ 07 Editing a token payload invalidates its signature (3.5491ms)
+✔ 08 An unsigned alg=none token is rejected (2.9103ms)
+✔ 09 An expired HS256 token is rejected (2.5046ms)
+✔ 10 An owner cannot change an admin shop status (7.6208ms)
+✔ 11 Khata routes deny the admin role (28.6419ms)
+✔ 12 Khata enforces tenant isolation on listings, ledgers, reveals and writes (263.456ms)
+✔ 13 Validation rejects empty names, long notes, invalid amounts and unknown fields (10.145ms)
+✔ 14 Credit and payment persist with correct running balances (25.769ms)
+✔ 15 SQLite rejects updates and deletes on the append-only tables (3.0751ms)
+✔ 16 Registration stays private and blocks login until admin approval (1516.5977ms)
 Request failed: Error: database is not open
     at C:\Users\alfat\Downloads\Dukaan-Sathi-main\server\routes\shops.js:60:37
     at Layer.handleRequest (C:\Users\alfat\Downloads\Dukaan-Sathi-main\node_modules\router\lib\layer.js:152:17)
@@ -31,32 +31,93 @@ Request failed: Error: database is not open
     at router.handle (C:\Users\alfat\Downloads\Dukaan-Sathi-main\node_modules\router\index.js:186:3) {
   code: 'ERR_INVALID_STATE'
 }
-✔ 17 A forced database failure returns a generic 500 response (12.3971ms)
-✔ 18 Static whitelist returns 404 for configuration and backend files (22.2852ms)
-✔ 19 Five failed passwords lock the account for five minutes (1459.4591ms)
-✔ WSES reproduces the instructor examples 40, 24 and 8 (3.3937ms)
-✔ WSES applies each factor weight independently (0.3221ms)
-✔ WSES rejects unsupported, missing, coerced and unknown factor values (0.6996ms)
-✔ WSES ranks descending and gives equal totals the same competition rank (9.4879ms)
-✔ Initial project WSES scores are bounded and do not invent past incidents (0.4778ms)
-✔ Both individual dependency models have matching matrix and graph edges (0.3904ms)
-✔ Registration database and audit failures distinguish direct and indirect effects (0.2842ms)
-✔ Khata account verification failure reaches both guarded interfaces (0.0919ms)
-✔ Dependency validation rejects invalid references and diagonal dependencies (0.3771ms)
-✔ Cascading failure traversal terminates for cycles and excludes the failed node (0.1782ms)
-✔ Final logout revokes a copied JWT at the server (1166.2002ms)
-✔ Final catalog CRUD persists and enforces shop and admin boundaries (22.8721ms)
-✔ Final COD checkout reserves stock once, cancels once, and tracks without PII (22.3933ms)
-✔ Final plans and disputes are persistent and cannot alter a ledger (24.9776ms)
-✔ Final registration DOM integrates strength, validation, files, and actual API persistence (400.8603ms)
-✔ Final directory renders stored HTML attack strings as text (63.515ms)
-✔ Final protected Khata form stores entries and reloads them from the API (204.2052ms)
-✔ Final protected pages initialize against real endpoints without script errors (2498.6333ms)
-ℹ tests 37
+✔ 17 A forced database failure returns a generic 500 response (15.9888ms)
+✔ 18 Static whitelist returns 404 for configuration and backend files (23.1828ms)
+✔ 19 Five failed passwords lock the account for five minutes (2239.8576ms)
+✔ WSES reproduces the instructor examples 40, 24 and 8 (1.8642ms)
+✔ WSES applies each factor weight independently (0.2003ms)
+✔ WSES rejects unsupported, missing, coerced and unknown factor values (0.5498ms)
+✔ WSES ranks descending and gives equal totals the same competition rank (9.487ms)
+✔ Initial project WSES scores are bounded and do not invent past incidents (0.2973ms)
+✔ Both individual dependency models have matching matrix and graph edges (0.391ms)
+✔ Registration database and audit failures distinguish direct and indirect effects (0.3861ms)
+✔ Khata account verification failure reaches both guarded interfaces (0.1088ms)
+✔ Dependency validation rejects invalid references and diagonal dependencies (0.2886ms)
+✔ Cascading failure traversal terminates for cycles and excludes the failed node (0.1689ms)
+✔ Final logout revokes a copied JWT at the server (1408.9385ms)
+✔ Final catalog CRUD persists and enforces shop and admin boundaries (35.7614ms)
+✔ Final COD checkout reserves stock once, cancels once, and tracks without PII (32.5423ms)
+✔ Final plans and disputes are persistent and cannot alter a ledger (32.5973ms)
+✔ Final registration DOM integrates strength, validation, files, and actual API persistence (587.398ms)
+✔ Final directory renders stored HTML attack strings as text (76.2614ms)
+✔ Final customer form rejects invalid input before POST and normalizes a valid submission (110.3104ms)
+✔ Final protected Khata form stores entries and reloads them from the API (232.6559ms)
+ACTIVITY5_LOGOUT_CHECK {"sessionStorageEntries":0,"localStorageKeys":["ds-theme"],"nonemptyInputs":0,"openSensitivePanels":0,"customerOptionsRetained":0,"customerNameRetained":false,"customerPhoneRetained":false}
+✔ Final frontend logout removes sensitive temporary state and preserves only the theme (505.111ms)
+✔ Final assessment DOM switches member dependency models and recalculates and resets rankings (87.4233ms)
+Request failed: Error: Simulated audit insert failure
+    at C:\Users\alfat\Downloads\Dukaan-Sathi-main\server\audit.js:17:8
+    at run [as immediate] (C:\Users\alfat\Downloads\Dukaan-Sathi-main\server\db.js:41:24)
+    at appendAudit (C:\Users\alfat\Downloads\Dukaan-Sathi-main\server\audit.js:19:6)
+    at C:\Users\alfat\Downloads\Dukaan-Sathi-main\server\routes\khata.js:89:7
+    at run [as immediate] (C:\Users\alfat\Downloads\Dukaan-Sathi-main\server\db.js:41:24)
+    at C:\Users\alfat\Downloads\Dukaan-Sathi-main\server\routes\khata.js:91:8
+    at Layer.handleRequest (C:\Users\alfat\Downloads\Dukaan-Sathi-main\node_modules\router\lib\layer.js:152:17)
+    at next (C:\Users\alfat\Downloads\Dukaan-Sathi-main\node_modules\router\lib\route.js:157:13)
+    at ownerOnly (C:\Users\alfat\Downloads\Dukaan-Sathi-main\server\routes\khata.js:42:5)
+    at Layer.handleRequest (C:\Users\alfat\Downloads\Dukaan-Sathi-main\node_modules\router\lib\layer.js:152:17) {
+  code: 'ERR_SQLITE_ERROR',
+  errcode: 1811,
+  errstr: 'constraint failed'
+}
+Request failed: Error: Simulated audit insert failure
+    at C:\Users\alfat\Downloads\Dukaan-Sathi-main\server\audit.js:17:8
+    at run [as immediate] (C:\Users\alfat\Downloads\Dukaan-Sathi-main\server\db.js:41:24)
+    at appendAudit (C:\Users\alfat\Downloads\Dukaan-Sathi-main\server\audit.js:19:6)
+    at C:\Users\alfat\Downloads\Dukaan-Sathi-main\server\routes\khata.js:131:7
+    at run [as immediate] (C:\Users\alfat\Downloads\Dukaan-Sathi-main\server\db.js:41:24)
+    at C:\Users\alfat\Downloads\Dukaan-Sathi-main\server\routes\khata.js:135:8
+    at Layer.handleRequest (C:\Users\alfat\Downloads\Dukaan-Sathi-main\node_modules\router\lib\layer.js:152:17)
+    at next (C:\Users\alfat\Downloads\Dukaan-Sathi-main\node_modules\router\lib\route.js:157:13)
+    at ownerOnly (C:\Users\alfat\Downloads\Dukaan-Sathi-main\server\routes\khata.js:42:5)
+    at Layer.handleRequest (C:\Users\alfat\Downloads\Dukaan-Sathi-main\node_modules\router\lib\layer.js:152:17) {
+  code: 'ERR_SQLITE_ERROR',
+  errcode: 1811,
+  errstr: 'constraint failed'
+}
+Request failed: Error: Simulated audit insert failure
+    at C:\Users\alfat\Downloads\Dukaan-Sathi-main\server\audit.js:17:8
+    at run [as immediate] (C:\Users\alfat\Downloads\Dukaan-Sathi-main\server\db.js:41:24)
+    at appendAudit (C:\Users\alfat\Downloads\Dukaan-Sathi-main\server\audit.js:19:6)
+    at C:\Users\alfat\Downloads\Dukaan-Sathi-main\server\routes\shops.js:47:7
+    at run [as immediate] (C:\Users\alfat\Downloads\Dukaan-Sathi-main\server\db.js:41:24)
+    at C:\Users\alfat\Downloads\Dukaan-Sathi-main\server\routes\shops.js:49:8 {
+  code: 'ERR_SQLITE_ERROR',
+  errcode: 1811,
+  errstr: 'constraint failed'
+}
+Request failed: Error: Simulated audit insert failure
+    at C:\Users\alfat\Downloads\Dukaan-Sathi-main\server\audit.js:17:8
+    at run [as immediate] (C:\Users\alfat\Downloads\Dukaan-Sathi-main\server\db.js:41:24)
+    at appendAudit (C:\Users\alfat\Downloads\Dukaan-Sathi-main\server\audit.js:19:6)
+    at C:\Users\alfat\Downloads\Dukaan-Sathi-main\server\routes\shops.js:115:7
+    at run [as immediate] (C:\Users\alfat\Downloads\Dukaan-Sathi-main\server\db.js:41:24)
+    at C:\Users\alfat\Downloads\Dukaan-Sathi-main\server\routes\shops.js:119:8
+    at Layer.handleRequest (C:\Users\alfat\Downloads\Dukaan-Sathi-main\node_modules\router\lib\layer.js:152:17)
+    at next (C:\Users\alfat\Downloads\Dukaan-Sathi-main\node_modules\router\lib\route.js:157:13)
+    at C:\Users\alfat\Downloads\Dukaan-Sathi-main\server\middleware\auth.js:44:47
+    at Layer.handleRequest (C:\Users\alfat\Downloads\Dukaan-Sathi-main\node_modules\router\lib\layer.js:152:17) {
+  code: 'ERR_SQLITE_ERROR',
+  errcode: 1811,
+  errstr: 'constraint failed'
+}
+✔ Final audit failure rolls back mutations while read-only public directory stays available (406.9614ms)
+✔ Final protected pages initialize against real endpoints without script errors (2444.2201ms)
+ℹ tests 41
 ℹ suites 0
-ℹ pass 37
+ℹ pass 41
 ℹ fail 0
 ℹ cancelled 0
 ℹ skipped 0
 ℹ todo 0
-ℹ duration_ms 9308.7006
+ℹ duration_ms 9712.8059

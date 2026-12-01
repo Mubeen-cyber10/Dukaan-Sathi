@@ -1,0 +1,19 @@
+{
+  "verificationDate": "2026-11-27",
+  "mubeen": {
+    "shopId": 9,
+    "submittedStatus": "Pending",
+    "approvedStatus": "Active",
+    "publicListingRetrieved": true
+  },
+  "ahmad": {
+    "customerId": 13,
+    "credit": 500,
+    "payment": 125,
+    "finalBalance": 375,
+    "ledgerRetrieved": true
+  },
+  "storedThroughFrontendConfirmedByRecordedRequests": true,
+  "reconnectedDatabaseReadPassed": true,
+  "browserCaptureLimitation": "Browser control stopped during payment selection because the active URL could not be verified. The payment and final retrieval were verified through HTTP and SQLite, not a subsequent browser capture."
+}

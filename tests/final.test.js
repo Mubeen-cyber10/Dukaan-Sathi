@@ -231,6 +231,51 @@ test('Final directory renders stored HTML attack strings as text', async () => {
   }
 });
 
+test('Final customer form rejects invalid input before POST and normalizes a valid submission', async () => {
+  const { dom, errors } = localDom('app-khata.html', owner.token);
+  const doc = dom.window.document;
+  let posts = 0;
+  const originalFetch = dom.window.fetch;
+  dom.window.fetch = (url, options) => {
+    if (String(url).endsWith('/api/khata/customers') && options?.method === 'POST') posts++;
+    return originalFetch(url, options);
+  };
+  try {
+    await waitFor(() => doc.querySelectorAll('#khata-tbody tr').length > 0 && !doc.getElementById('btn-open-new-customer').disabled);
+    doc.getElementById('btn-open-new-customer').click();
+    const submit = () => doc.getElementById('new-customer-form').dispatchEvent(
+      new dom.window.Event('submit', { bubbles: true, cancelable: true }));
+    for (const [name, phone, errorId] of [
+      ['   ', '03001234567', 'customer-name-error'],
+      ['A', '03001234567', 'customer-name-error'],
+      ['A'.repeat(51), '03001234567', 'customer-name-error'],
+      ['<img src=x onerror=alert(1)>', '03001234567', 'customer-name-error'],
+      ['Valid Name', '', 'customer-phone-error'],
+      ['Valid Name', 'not-a-number', 'customer-phone-error']
+    ]) {
+      doc.getElementById('customer-name').value = name;
+      doc.getElementById('customer-phone').value = phone;
+      submit();
+      assert.ok(!doc.getElementById(errorId).classList.contains('hidden'));
+      assert.ok(doc.getElementById(errorId).textContent);
+      assert.equal(posts, 0);
+    }
+    doc.getElementById('customer-name').value = '  Secure   Customer  ';
+    doc.getElementById('customer-phone').value = ' 03001234567 ';
+    submit();
+    await waitFor(() => !doc.getElementById('btn-save-customer').disabled &&
+      !doc.getElementById('modal-customer-backdrop').classList.contains('modal-backdrop--open'));
+    assert.equal(posts, 1);
+    assert.ok(db.prepare('SELECT id FROM customers WHERE shop_id = ? AND name = ?').get(1, 'Secure Customer'));
+    assert.equal(doc.getElementById('customer-name').value, 'Secure Customer');
+    assert.equal(doc.getElementById('customer-phone').value, '03001234567');
+    assert.ok(doc.getElementById('khata-tbody').textContent.includes('Secure Customer'));
+    assert.deepEqual(errors, []);
+  } finally {
+    dom.window.close();
+  }
+});
+
 test('Final protected Khata form stores entries and reloads them from the API', async () => {
   let dom = localDom('app-khata.html', owner.token).dom;
   try {
@@ -241,7 +286,10 @@ test('Final protected Khata form stores entries and reloads them from the API', 
     doc.getElementById('entry-note').value = '  Final   DOM ledger  ';
     doc.getElementById('btn-entry-next-confirm').click();
     doc.getElementById('btn-entry-next-confirm').click();
-    await waitFor(() => !doc.getElementById('modal-entry-backdrop').classList.contains('modal-backdrop--open'));
+    // Saving closes the modal before the follow-up customer refresh completes.
+    // Keep this DOM alive until the handler finishes before simulating a reload.
+    await waitFor(() => !doc.getElementById('modal-entry-backdrop').classList.contains('modal-backdrop--open') &&
+      !doc.getElementById('btn-entry-next-confirm').disabled);
     assert.ok(db.prepare('SELECT id FROM khata_entries WHERE note = ? AND shop_id = ?').get('Final DOM ledger', 1));
     dom.window.close();
     dom = localDom('app-khata.html', owner.token).dom;
@@ -253,6 +301,109 @@ test('Final protected Khata form stores entries and reloads them from the API', 
   } finally {
     dom.window.close();
   }
+});
+
+test('Final frontend logout removes sensitive temporary state and preserves only the theme', async () => {
+  const signedIn = await request('/api/auth/login', { method: 'POST',
+    body: { email: 'shopowner@dukaansaathi.pk', password: 'Shop@12345' } });
+  assert.equal(signedIn.status, 200);
+  const { dom, errors } = localDom('app-khata.html', signedIn.body.token);
+  const { window } = dom;
+  const doc = window.document;
+  try {
+    await waitFor(() => doc.querySelectorAll('#khata-tbody tr').length > 0 && !doc.getElementById('btn-open-new-customer').disabled);
+    const profile = JSON.parse(window.sessionStorage.getItem('ds_session_user'));
+    assert.deepEqual(Object.keys(profile).sort(), ['name', 'role']);
+    const storedValues = [...Object.values(window.localStorage), ...Object.values(window.sessionStorage)];
+    assert.ok(storedValues.every(value => !value.includes('Shop@12345') && !value.includes('password_hash')));
+    doc.querySelector('#khata-tbody tr').click();
+    await waitFor(() => !doc.getElementById('drawer-timeline').textContent.includes('Loading entries'));
+    doc.getElementById('btn-open-new-entry').click();
+    doc.getElementById('entry-note').value = 'Temporary private note';
+    assert.ok(doc.getElementById('entry-customer-select').options.length > 0);
+    window.localStorage.setItem('ds-theme', 'dark');
+    window.localStorage.setItem('ds_legacy_contact', 'temporary fixture');
+    window.sessionStorage.setItem('ds_temporary_contact', 'temporary fixture');
+    await new vm.Script('DS_AUTH.logout()').runInContext(dom.getInternalVMContext());
+    const result = {
+      sessionStorageEntries: window.sessionStorage.length,
+      localStorageKeys: Object.keys(window.localStorage),
+      nonemptyInputs: [...doc.querySelectorAll('input, textarea')].filter(field => field.value).length,
+      openSensitivePanels: doc.querySelectorAll('.drawer--open, .modal-backdrop--open').length,
+      customerOptionsRetained: doc.getElementById('entry-customer-select').options.length,
+      customerNameRetained: Boolean(doc.getElementById('drawer-name').textContent),
+      customerPhoneRetained: Boolean(doc.getElementById('drawer-phone').textContent)
+    };
+    assert.deepEqual(result, { sessionStorageEntries: 0, localStorageKeys: ['ds-theme'], nonemptyInputs: 0,
+      openSensitivePanels: 0, customerOptionsRetained: 0, customerNameRetained: false, customerPhoneRetained: false });
+    assert.equal((await request('/api/auth/me', { token: signedIn.body.token })).status, 401);
+    assert.deepEqual(errors, []);
+    console.log('ACTIVITY5_LOGOUT_CHECK ' + JSON.stringify(result));
+  } finally {
+    window.close();
+  }
+});
+
+test('Final assessment DOM switches member dependency models and recalculates and resets rankings', async () => {
+  const { dom, errors } = localDom('admin-assessment.html', admin.token);
+  const { window } = dom;
+  const doc = window.document;
+  const change = (field, value) => {
+    field.value = value;
+    field.dispatchEvent(new window.Event('change', { bubbles: true }));
+  };
+  try {
+    await waitFor(() => doc.querySelectorAll('#exposure-ranking tr').length === 8);
+    assert.equal(doc.getElementById('score-authentication').textContent, '30');
+    assert.equal(doc.querySelectorAll('#dependency-matrix tbody tr').length, 6);
+    assert.equal(doc.querySelectorAll('#dependency-graph svg g').length, 6);
+    change(doc.getElementById('dependency-module'), 'ahmad');
+    assert.ok(doc.getElementById('dependency-components').textContent.includes('Khata page'));
+    assert.ok(doc.getElementById('dependency-edges').textContent.includes('C1 → C4'));
+    change(doc.getElementById('failed-component'), 'C4');
+    assert.match(doc.getElementById('failure-impact').textContent, /C1, C2, C3/);
+    assert.ok(doc.getElementById('failure-impact').textContent.includes('None') ||
+      doc.getElementById('failure-impact').textContent.includes('none'));
+    const complexity = doc.querySelector('select[aria-label="Authentication API Complexity"]');
+    change(complexity, '5');
+    assert.equal(doc.getElementById('score-authentication').textContent, '32');
+    assert.ok(doc.getElementById('exposure-priority').textContent.includes('(32)'));
+    assert.equal(doc.querySelector('#exposure-ranking tr td').textContent, '1');
+    doc.getElementById('reset-scores').click();
+    assert.equal(doc.getElementById('score-authentication').textContent, '30');
+    assert.equal(doc.querySelector('select[aria-label="Authentication API Complexity"]').value, '3');
+    assert.equal(window.localStorage.length, 0);
+    assert.deepEqual(errors, []);
+  } finally { window.close(); }
+});
+
+test('Final audit failure rolls back mutations while read-only public directory stays available', async () => {
+  const customersBefore = db.prepare('SELECT COUNT(*) AS total FROM customers').get().total;
+  const entriesBefore = db.prepare('SELECT COUNT(*) AS total FROM khata_entries').get().total;
+  const shopsBefore = db.prepare('SELECT COUNT(*) AS total FROM shops').get().total;
+  const customerId = db.prepare('SELECT id FROM customers WHERE shop_id = 1 ORDER BY id LIMIT 1').get().id;
+  db.exec(`CREATE TRIGGER final_test_audit_failure BEFORE INSERT ON audit_log
+    WHEN NEW.action IN ('CUSTOMER_CREATED','KHATA_ENTRY_CREATED','SHOP_REGISTERED','SHOP_STATUS_CHANGED')
+    BEGIN SELECT RAISE(ABORT, 'Simulated audit insert failure'); END;`);
+  try {
+    const results = [
+      await request('/api/khata/customers', { token: owner.token, method: 'POST', body: { name: 'Rollback Customer', phone: '03001234567' } }),
+      await request('/api/khata/entries', { token: owner.token, method: 'POST', body: { customerId, type: 'credit', amount: 10, note: 'Rollback fixture' } }),
+      await request('/api/shops/register', { method: 'POST', body: { ownerName: 'Rollback Owner', email: 'rollback@example.test',
+        mobile: '03001234567', shopName: 'Rollback Shop', category: 'General Store', city: 'Multan', address: '1 Test Bazaar', password: 'Rollback@12345' } }),
+      await request('/api/admin/shops/1/status', { token: admin.token, method: 'PATCH', body: { status: 'Suspended' } })
+    ];
+    for (const result of results) {
+      assert.equal(result.status, 500);
+      assert.deepEqual(result.body, { error: { code: 'INTERNAL_ERROR', message: 'Something went wrong' } });
+    }
+    assert.equal(db.prepare('SELECT COUNT(*) AS total FROM customers').get().total, customersBefore);
+    assert.equal(db.prepare('SELECT COUNT(*) AS total FROM khata_entries').get().total, entriesBefore);
+    assert.equal(db.prepare('SELECT COUNT(*) AS total FROM shops').get().total, shopsBefore);
+    assert.equal(db.prepare('SELECT status FROM shops WHERE id = 1').get().status, 'Active');
+    assert.equal((await request('/api/auth/me', { token: owner.token })).status, 200);
+    assert.equal((await request('/api/shops/public')).status, 200);
+  } finally { db.exec('DROP TRIGGER final_test_audit_failure'); }
 });
 
 test('Final protected pages initialize against real endpoints without script errors', async () => {

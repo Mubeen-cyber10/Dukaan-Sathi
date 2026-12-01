@@ -285,7 +285,26 @@
   async function submitCustomer(event) {
     event.preventDefault();
     if (saveCustomer.disabled) return;
-    const body = { name: byId('customer-name').value.trim(), phone: byId('customer-phone').value.trim() };
+    const nameField = byId('customer-name');
+    const phoneField = byId('customer-phone');
+    const body = { name: DS_VALIDATORS.trimInput(nameField.value), phone: phoneField.value.trim() };
+    nameField.value = body.name;
+    phoneField.value = body.phone;
+    const validName = DS_VALIDATORS.validateName(body.name);
+    const validPhone = DS_VALIDATORS.validatePhone(body.phone);
+    for (const [field, valid, errorId, message] of [
+      [nameField, validName, 'customer-name-error', 'Enter a customer name of 2-50 characters without angle brackets.'],
+      [phoneField, validPhone, 'customer-phone-error', 'Enter a valid Pakistani mobile number, e.g. 0300-1234567.']
+    ]) {
+      const error = byId(errorId);
+      error.textContent = valid ? '' : message;
+      error.classList.toggle('hidden', valid);
+      field.setAttribute('aria-invalid', String(!valid));
+    }
+    if (!validName || !validPhone) {
+      (validName ? phoneField : nameField).focus();
+      return;
+    }
     saveCustomer.disabled = true;
     try {
       const customer = await apiFetch('/api/khata/customers', { method: 'POST', body });
@@ -337,6 +356,7 @@
       byId('drawer-phone').textContent = '';
       byId('drawer-name').textContent = '';
       byId('drawer-balance').textContent = '';
+      byId('entry-customer-select').replaceChildren();
     });
 
     byId('btn-open-new-entry').addEventListener('click', openNewEntryModal);
@@ -354,6 +374,11 @@
 
     byId('btn-open-new-customer').addEventListener('click', () => {
       customerForm.reset();
+      for (const field of ['customer-name', 'customer-phone']) {
+        byId(field).removeAttribute('aria-invalid');
+        byId(field + '-error').textContent = '';
+        byId(field + '-error').classList.add('hidden');
+      }
       customerBackdrop.classList.add('modal-backdrop--open');
       byId('customer-name').focus();
     });
