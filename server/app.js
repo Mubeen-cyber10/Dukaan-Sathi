@@ -91,7 +91,8 @@ if (require.main === module) {
   try {
     const port = Number(process.env.PORT || 3000);
     const app = createApp();
-    const server = app.listen(port, '127.0.0.1');
+    const host = process.env.HOST || (process.env.RENDER ? '0.0.0.0' : '127.0.0.1');
+    const server = app.listen(port, host);
     server.once('listening', () => console.log('Dukaan Saathi running at http://localhost:' + port));
     server.once('error', error => {
       app.locals.db.close();
